@@ -136,7 +136,7 @@ test("room state shares sanitized positions and colour only with room members", 
   const update = nextMessage(second, "playerState");
   first.send(JSON.stringify({
     type: "state",
-    position: { x: 100, y: -3, z: 2 },
+    position: { x: 100, y: -3, z: -100 },
     yaw: 0,
     color: "#abcdef",
     hands: [
@@ -147,7 +147,7 @@ test("room state shares sanitized positions and colour only with room members", 
     trail: true
   }));
   const state = (await update).player;
-  assert.deepEqual(state.position, { x: 8.65, y: 0, z: 2 });
+  assert.deepEqual(state.position, { x: 8.65, y: 0, z: -30.65 });
   assert.deepEqual(state.hands, [
     { x: -2.5, y: 1, z: .2 },
     { x: .6, y: .7, z: -.1 }

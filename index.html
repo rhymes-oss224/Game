@@ -153,8 +153,8 @@
   <div id="hud">
     GLIMMER BELOW<br>
     Relics: <span id="count">0</span> / 5<br>
-    WASD / arrows to move · Space to jump<br>
-    Touch: swipe to push · VR: plant hands, then push off surfaces<br>
+    Keyboard: WASD / arrows · Space to jump<br>
+    VR: plant a hand on a surface, then push away to launch<br>
     Use the computer to change servers or colour<br>
     Avatar: <a href="https://sketchfab.com/3d-models/fangame-playermodel-b6e8ee577ce74b979dbd3ed4e42871f6"
               target="_blank" rel="noopener noreferrer">groundednewb · CC BY</a>
@@ -264,59 +264,169 @@
     <a-entity light="type: point; intensity: .8; distance: 10; color: #aecbff"
               position="-6 2 -10"></a-entity>
 
-    <!-- Facility floor, ceiling and walls -->
-    <a-box position="0 -.2 -8" width="18" height=".4" depth="30"
-           material="color: #26333a; roughness: .95"></a-box>
-    <a-box position="0 5.2 -8" width="18" height=".3" depth="30"
-           material="color: #111b22"></a-box>
-    <a-box position="-9 2.5 -8" width=".4" height="5" depth="30"
-           material="color: #1b282f"></a-box>
-    <a-box position="9 2.5 -8" width=".4" height="5" depth="30"
-           material="color: #1b282f"></a-box>
-
-    <!-- Warm spawn lobby -->
-    <a-box position="0 .025 2" width="17.2" height=".05" depth="10"
-           material="color: #62594f; roughness: .95"></a-box>
-    <a-box position="0 5 2" width="17.2" height=".1" depth="10"
-           material="color: #3b3733"></a-box>
-    <a-box position="-8.78 2.6 2" width=".08" height="4.8" depth="9.8"
-           material="color: #5a534c; roughness: .9"></a-box>
-    <a-box position="8.78 2.6 2" width=".08" height="4.8" depth="9.8"
-           material="color: #5a534c; roughness: .9"></a-box>
+    <!-- A bright, open workshop lobby with a quieter service wing beyond. -->
+    <a-box class="vr-collider" position="0 -.2 -12" width="18" height=".4" depth="38"
+           material="color: #a59c8d; roughness: 1"></a-box>
+    <a-box position="0 5.2 -12" width="18" height=".3" depth="38"
+           material="color: #71685b"></a-box>
+    <a-box class="vr-collider" position="-9 2.5 -12" width=".4" height="5" depth="38"
+           material="color: #82786a"></a-box>
+    <a-box class="vr-collider" position="9 2.5 -12" width=".4" height="5" depth="38"
+           material="color: #82786a"></a-box>
+    <a-box position="0 4.92 -12" width="17.6" height=".18" depth="37.6"
+           material="color: #82786a"></a-box>
+    <a-box position="0 .03 2" width="17.2" height=".06" depth="10"
+           material="color: #b9b09e; roughness: 1"></a-box>
+    <a-box class="vr-collider" position="-8.78 2.6 2" width=".08" height="4.8" depth="9.8"
+           material="color: #958b7a"></a-box>
+    <a-box class="vr-collider" position="8.78 2.6 2" width=".08" height="4.8" depth="9.8"
+           material="color: #958b7a"></a-box>
     <a-box position="-8.64 .2 2" width=".18" height=".4" depth="10"
-           material="color: #252421"></a-box>
+           material="color: #504b44"></a-box>
     <a-box position="8.64 .2 2" width=".18" height=".4" depth="10"
-           material="color: #252421"></a-box>
+           material="color: #504b44"></a-box>
 
-    <!-- Warm wall lanterns -->
-    <a-box position="-8.57 3.7 2.8" width=".12" height=".5" depth=".28"
-           material="color: #ffbd62; emissive: #ff8f2f"></a-box>
-    <a-box position="8.57 3.7 2.8" width=".12" height=".5" depth=".28"
-           material="color: #ffbd62; emissive: #ff8f2f"></a-box>
-    <a-entity light="type: point; intensity: 1.6; distance: 9; color: #ffb45f"
+    <!-- Long red floor runners lead through the central hall. -->
+    <a-box position="0 .015 -12.8" width="2.1" height=".035" depth="29"
+           material="color: #681e25; roughness: .95"></a-box>
+    <a-box position="0 .037 -12.8" width="1.82" height=".012" depth="28.7"
+           material="color: #9c573e; roughness: 1"></a-box>
+    <a-box position="0 .049 -12.8" width="1.56" height=".012" depth="28.5"
+           material="color: #681e25; roughness: 1"></a-box>
+    <a-box position="4.7 .015 -8.1" width="3.2" height=".035" depth="2.6"
+           material="color: #681e25; roughness: .95"></a-box>
+
+    <!-- Tall concrete columns open up the room and divide the side bays. -->
+    <a-box class="vr-collider" position="-5.7 2.3 -8" width="1.15" height="4.6" depth="1.15"
+           material="color: #a69c89; roughness: 1"></a-box>
+    <a-box class="vr-collider" position="5.7 2.3 -8" width="1.15" height="4.6" depth="1.15"
+           material="color: #a69c89; roughness: 1"></a-box>
+    <a-box position="-5.7 .12 -8" width="1.55" height=".24" depth="1.55"
+           material="color: #413d38"></a-box>
+    <a-box position="5.7 .12 -8" width="1.55" height=".24" depth="1.55"
+           material="color: #413d38"></a-box>
+    <a-box class="vr-collider" position="0 2.3 -20.5" width="1" height="4.6" depth="1"
+           material="color: #8d8375"></a-box>
+
+    <!-- A decorated tree and presents make the spawn side feel lived in. -->
+    <a-cylinder class="vr-collider" position="6.8 .8 -5.7" radius=".2" height="1.6"
+                material="color: #553b2b"></a-cylinder>
+    <a-cone position="6.8 1.45 -5.7" radius-bottom="1.05" radius-top=".08" height="1.4"
+            material="color: #174536; roughness: 1"></a-cone>
+    <a-cone position="6.8 2.25 -5.7" radius-bottom=".82" radius-top=".05" height="1.3"
+            material="color: #20553d; roughness: 1"></a-cone>
+    <a-cone position="6.8 2.98 -5.7" radius-bottom=".58" radius-top=".01" height="1.1"
+            material="color: #286347; roughness: 1"></a-cone>
+    <a-sphere position="6.8 3.56 -5.7" radius=".14"
+              material="color: #f5c451; emissive: #6d4810"></a-sphere>
+    <a-sphere position="6.12 1.25 -5.35" radius=".1"
+              material="color: #c6383d; emissive: #551114"></a-sphere>
+    <a-sphere position="7.42 1.8 -5.46" radius=".09"
+              material="color: #e8c35a; emissive: #5b4112"></a-sphere>
+    <a-sphere position="6.63 2.08 -4.92" radius=".085"
+              material="color: #639bd0; emissive: #172f49"></a-sphere>
+    <a-sphere position="7.28 2.65 -6.15" radius=".09"
+              material="color: #c6383d; emissive: #551114"></a-sphere>
+    <a-box class="vr-collider" position="5.65 .32 -5.15" width=".72" height=".64" depth=".72"
+           material="color: #a3272d"></a-box>
+    <a-box class="vr-collider" position="7.85 .35 -5.25" width=".78" height=".7" depth=".74"
+           material="color: #286342"></a-box>
+    <a-box position="5.65 .66 -5.15" width=".12" height=".68" depth=".76"
+           material="color: #e1bc6c"></a-box>
+    <a-box position="7.85 .72 -5.25" width=".13" height=".74" depth=".78"
+           material="color: #c44a42"></a-box>
+
+    <!-- Warm ceiling lamps, exposed pipes and strands of colored lights. -->
+    <a-box position="-8.55 3.7 2.8" width=".12" height=".5" depth=".28"
+           material="color: #ffcf82; emissive: #a85b1e"></a-box>
+    <a-box position="8.55 3.7 2.8" width=".12" height=".5" depth=".28"
+           material="color: #ffcf82; emissive: #a85b1e"></a-box>
+    <a-entity light="type: point; intensity: 1.8; distance: 10; color: #ffc274"
               position="-7.9 3.7 2.8"></a-entity>
-    <a-entity light="type: point; intensity: 1.6; distance: 9; color: #ffb45f"
+    <a-entity light="type: point; intensity: 1.8; distance: 10; color: #ffc274"
               position="7.9 3.7 2.8"></a-entity>
+    <a-entity light="type: point; intensity: 1.2; distance: 11; color: #ffe4bb"
+              position="0 4.45 -9"></a-entity>
+    <a-entity light="type: point; intensity: 1; distance: 9; color: #ffe2bd"
+              position="0 4.25 -19"></a-entity>
+    <a-cylinder position="0 4.62 -8" radius=".09" height="17.6" rotation="0 0 90"
+                material="color: #343a39; metalness: .65; roughness: .5"></a-cylinder>
+    <a-cylinder position="0 4.62 -24" radius=".09" height="16" rotation="90 0 0"
+                material="color: #343a39; metalness: .65; roughness: .5"></a-cylinder>
+    <a-cylinder position="-4.8 4.25 -12" radius=".045" height="29" rotation="90 0 0"
+                material="color: #343a39; metalness: .5"></a-cylinder>
+    <a-cylinder position="4.8 4.25 -12" radius=".045" height="29" rotation="90 0 0"
+                material="color: #343a39; metalness: .5"></a-cylinder>
+    <a-plane position="0 4.7 -3" width="1.15" height=".48"
+             rotation="90 0 0" material="color: #eee3cb; emissive: #514633"></a-plane>
+    <a-plane position="0 4.7 -11" width="1.15" height=".48"
+             rotation="90 0 0" material="color: #eee3cb; emissive: #514633"></a-plane>
+    <a-plane position="0 4.7 -19" width="1.15" height=".48"
+             rotation="90 0 0" material="color: #eee3cb; emissive: #514633"></a-plane>
+    <a-entity id="holidayLights">
+      <a-sphere position="-7 4.38 -2.5" radius=".085"
+                material="color: #e34f4d; emissive: #7a1717"></a-sphere>
+      <a-sphere position="-5.3 4.38 -2.5" radius=".085"
+                material="color: #e2c34c; emissive: #75601a"></a-sphere>
+      <a-sphere position="-3.6 4.38 -2.5" radius=".085"
+                material="color: #4aa87a; emissive: #194f35"></a-sphere>
+      <a-sphere position="-1.8 4.38 -2.5" radius=".085"
+                material="color: #548ad1; emissive: #1e3e73"></a-sphere>
+      <a-sphere position="0 4.38 -2.5" radius=".085"
+                material="color: #e34f4d; emissive: #7a1717"></a-sphere>
+      <a-sphere position="1.8 4.38 -2.5" radius=".085"
+                material="color: #e2c34c; emissive: #75601a"></a-sphere>
+      <a-sphere position="3.6 4.38 -2.5" radius=".085"
+                material="color: #4aa87a; emissive: #194f35"></a-sphere>
+      <a-sphere position="5.3 4.38 -2.5" radius=".085"
+                material="color: #548ad1; emissive: #1e3e73"></a-sphere>
+      <a-sphere position="7 4.38 -2.5" radius=".085"
+                material="color: #e34f4d; emissive: #7a1717"></a-sphere>
+    </a-entity>
 
-    <!-- Interior partitions make corridors to explore -->
-    <a-box position="-4 1.5 -4" width="5" height="3" depth=".35"
-           material="color: #514b45"></a-box>
-    <a-box position="5.75 1.5 -4" width="6.5" height="3" depth=".35"
-           material="color: #514b45"></a-box>
-    <a-box position="4 1.5 -8" width="5" height="3" depth=".35"
-           material="color: #29383e"></a-box>
-    <a-box position="-2 1.5 -13" width=".35" height="3" depth="6"
-           material="color: #29383e"></a-box>
-    <a-box position="5 1.5 -17" width=".35" height="3" depth="5"
-           material="color: #29383e"></a-box>
+    <!-- Side bays: small industrial shelves, wall boards and equipment. -->
+    <a-box class="vr-collider" position="-7.75 .95 -8" width=".75" height="1.9" depth="5.4"
+           material="color: #554f45"></a-box>
+    <a-box position="-7.75 1.35 -8" width=".9" height=".08" depth="5.5"
+           material="color: #93846d"></a-box>
+    <a-box position="-7.75 .76 -8" width=".9" height=".08" depth="5.5"
+           material="color: #93846d"></a-box>
+    <a-box class="vr-collider" position="7.75 .9 -11.2" width=".72" height="1.8" depth="6"
+           material="color: #414947"></a-box>
+    <a-box position="7.75 1.3 -11.2" width=".9" height=".08" depth="6.1"
+           material="color: #b17c42"></a-box>
+    <a-box position="7.75 .72 -11.2" width=".9" height=".08" depth="6.1"
+           material="color: #b17c42"></a-box>
+    <a-box position="-7.75 2.2 -10.2" width=".12" height="1.05" depth="1.55"
+           material="color: #303b39"></a-box>
+    <a-box position="7.75 2.15 -19" width=".12" height="1.2" depth="1.6"
+           material="color: #283535"></a-box>
+    <a-box position="0 2.1 -30.2" width="3.8" height="1.4" depth=".12"
+           material="color: #36413e"></a-box>
+    <a-box position="0 2.1 -30.1" width="3.3" height="1.1" depth=".06"
+           material="color: #777564"></a-box>
+    <a-text value="NORTH WING" position="0 3.05 -30.08" align="center"
+            color="#f0d7a7" width="4.5"></a-text>
+
+    <!-- Short partitions leave several routes through the side halls. -->
+    <a-box class="vr-collider" position="-4 1.5 -4" width="5" height="3" depth=".35"
+           material="color: #82796d"></a-box>
+    <a-box class="vr-collider" position="5.75 1.5 -4" width="6.5" height="3" depth=".35"
+           material="color: #82796d"></a-box>
+    <a-box class="vr-collider" position="4 1.5 -8" width="5" height="3" depth=".35"
+           material="color: #756d62"></a-box>
+    <a-box class="vr-collider" position="-2 1.5 -13" width=".35" height="3" depth="6"
+           material="color: #756d62"></a-box>
+    <a-box class="vr-collider" position="5 1.5 -17" width=".35" height="3" depth="5"
+           material="color: #756d62"></a-box>
 
     <!-- Framed facility entrance and spawn sign -->
-    <a-box position="-1.55 1.55 -3.76" width=".14" height="3.1" depth=".18"
-           material="color: #302d29"></a-box>
-    <a-box position="2.55 1.55 -3.76" width=".14" height="3.1" depth=".18"
-           material="color: #302d29"></a-box>
+    <a-box class="vr-collider" position="-1.55 1.55 -3.76" width=".14" height="3.1" depth=".18"
+           material="color: #554c40"></a-box>
+    <a-box class="vr-collider" position="2.55 1.55 -3.76" width=".14" height="3.1" depth=".18"
+           material="color: #554c40"></a-box>
     <a-box position=".5 3.08 -3.76" width="4.2" height=".16" depth=".18"
-           material="color: #302d29"></a-box>
+           material="color: #554c40"></a-box>
     <a-box position="-1.43 1.55 -3.64" width=".035" height="2.9" depth=".035"
            material="color: #d99748; emissive: #73401b"></a-box>
     <a-box position="2.43 1.55 -3.64" width=".035" height="2.9" depth=".035"
@@ -339,7 +449,7 @@
            material="color: #46d5c1; emissive: #16776b"></a-box>
 
     <!-- Server computer -->
-    <a-box position="-2 .55 -1" width="2.2" height="1.1" depth="1.1"
+    <a-box class="vr-collider" position="-2 .55 -1" width="2.2" height="1.1" depth="1.1"
            material="color: #252e34; roughness: .8"></a-box>
     <a-box position="-2 1.42 -1.43" width="1.55" height="1.05" depth=".12"
            material="color: #141d22; roughness: .6"></a-box>
@@ -366,9 +476,9 @@
            material="color: #4a5558"></a-box>
 
     <!-- Crates and old equipment -->
-    <a-box position="2 .65 -3" width="1.3" height="1.3" depth="1.3"
+    <a-box class="vr-collider" position="2 .65 -3" width="1.3" height="1.3" depth="1.3"
            material="color: #47534e"></a-box>
-    <a-box position="-6 .55 -11" width="1.1" height="1.1" depth="1.1"
+    <a-box class="vr-collider" position="-6 .55 -11" width="1.1" height="1.1" depth="1.1"
            material="color: #46514d"></a-box>
     <a-cylinder position="6 .45 -21" radius=".55" height=".9"
                 material="color: #39474a"></a-cylinder>
@@ -400,7 +510,7 @@
     </a-entity>
 
     <!-- Soft, non-graphic shadow creature -->
-    <a-entity id="creature" position="0 0 -24">
+    <a-entity id="creature" position="0 0 -29">
       <a-sphere position="0 1.15 0" radius=".62"
                 material="color: #111b24; roughness: 1"></a-sphere>
       <a-sphere position="0 2.05 0" radius=".43"
@@ -429,6 +539,7 @@
       { x: -1.22, y: 1.45, z: 0 },
       { x: 1.22, y: 1.45, z: 0 }
     ];
+    let handColliderBounds = [];
     const playerCharacter = createAvatar("playerCharacter");
     rig.appendChild(playerCharacter);
     const playerGlow = playerCharacter.avatarState.glow;
@@ -984,7 +1095,7 @@
     }
 
     const relicPositions = [
-      [-6, .8, -3], [6, 1, -6], [0, .8, -10], [-6, .9, -17], [6, 1, -23]
+      [-6, .8, -3], [6, 1, -6], [0, .8, -12], [-6, .9, -20], [6, 1, -29]
     ];
 
     for (const [x, y, z] of relicPositions) {
@@ -1025,53 +1136,46 @@
       document.querySelector("#message").style.display = "flex";
     }
 
-    function touchesFacility(p) {
-      if (p.y < .42 || p.x < -8.35 || p.x > 8.35 ||
-          p.z < -23.35 || p.z > 6.35) return true;
-      // Approximate solid surfaces for the trunks/partitions and crates.
-      const blocks = [
-        [-4, 1.5, -4, 2.7, 1.9, .55],
-        [5.75, 1.5, -4, 6.5, 1.9, .55],
-        [4, 1.5, -8, 2.7, 1.9, .55],
-        [-2, 1.5, -13, .55, 1.9, 6.5],
-        [5, 1.5, -17, .55, 1.9, 5.5],
-        [-1.55, 1.55, -3.76, .14, 3.1, .18],
-        [2.55, 1.55, -3.76, .14, 3.1, .18],
-        [-2, .55, -1, 2.2, 1.1, 1.1],
-        [2, .65, -3, 1.5, 1.5, 1.5],
-        [-6, .55, -11, 1.3, 1.3, 1.3]
-      ];
-      return blocks.some(([x,y,z,w,h,d]) =>
-        Math.abs(p.x-x) < w/2 + .2 &&
-        Math.abs(p.y-y) < h/2 + .2 &&
-        Math.abs(p.z-z) < d/2 + .2
-      );
+    function touchesFacility(position) {
+      const hand = new THREE.Vector3(position.x, position.y, position.z);
+      return handColliderBounds.some((bounds) => {
+        const closest = hand.clone().clamp(bounds.min, bounds.max);
+        return hand.distanceToSquared(closest) <= .18 ** 2;
+      });
     }
 
     function canOccupy(position) {
       if (position.x < -8.65 || position.x > 8.65 ||
-          position.z < -23.65 || position.z > 6.65) return false;
+          position.z < -30.65 || position.z > 6.65) return false;
 
-      const blocks = [
-        [-4, 1.5, -4, 2.7, 1.9, .55],
-        [5.75, 1.5, -4, 6.5, 1.9, .55],
-        [4, 1.5, -8, 2.7, 1.9, .55],
-        [-2, 1.5, -13, .55, 1.9, 6.5],
-        [5, 1.5, -17, .55, 1.9, 5.5],
-        [-1.55, 1.55, -3.76, .14, 3.1, .18],
-        [2.55, 1.55, -3.76, .14, 3.1, .18],
-        [-2, .55, -1, 2.2, 1.1, 1.1],
-        [2, .65, -3, 1.5, 1.5, 1.5],
-        [-6, .55, -11, 1.3, 1.3, 1.3],
-        [6, .45, -21, 1.1, .9, 1.1]
-      ];
-      return !blocks.some(([x,y,z,w,h,d]) =>
-        position.y + 1.55 >= y - h/2 &&
-        position.y + .2 <= y + h/2 &&
-        Math.abs(position.x-x) < w/2 + .35 &&
-        Math.abs(position.z-z) < d/2 + .35
+      const body = new THREE.Vector3(position.x, position.y + .9, position.z);
+      return !handColliderBounds.some((bounds) =>
+        body.y + .65 >= bounds.min.y &&
+        body.y - .7 <= bounds.max.y &&
+        body.x + .35 >= bounds.min.x &&
+        body.x - .35 <= bounds.max.x &&
+        body.z + .35 >= bounds.min.z &&
+        body.z - .35 <= bounds.max.z
       );
     }
+
+    function createSnowfall() {
+      return Array.from({ length: 42 }, () => {
+        const flake = document.createElement("a-sphere");
+        flake.setAttribute("radius", ".018");
+        flake.setAttribute("material",
+          "color: #fff3da; emissive: #d7d0bc; opacity: .7; transparent: true; shader: flat");
+        flake.object3D.position.set(
+          (Math.random() - .5) * 16,
+          Math.random() * 4.5,
+          -30 + Math.random() * 36
+        );
+        scene.appendChild(flake);
+        return flake;
+      });
+    }
+
+    let snowflakes = [];
 
     function tick(time, dt) {
       if (ended || !dt || dt > 100) return;
@@ -1107,8 +1211,7 @@
       const characterY = moving ? Math.sin(time * .012) * .035 : 0;
       playerCharacter.object3D.position.y = characterY;
 
-      // VR hand-push approximation: planted hands push the rig opposite
-      // their movement. Use tracked hands when available, otherwise controllers.
+      // Only tracked hands and controllers can push against map surfaces.
       hands.forEach((controller, i) => {
         const tracked = trackedHands[i];
         const hand = tracked.object3D.visible
@@ -1133,14 +1236,16 @@
           activeHandSources[i] = source;
           return;
         }
-        if (touchesFacility(p)) {
-          const handMovement = p.clone().sub(previousHands[i]);
-          handMovement.sub(handSampleRigPosition).add(previousRigPosition);
-          velocity.addScaledVector(
-            handMovement, -Math.min(8, 5 / step) * mods.speed
-          );
-          if (handMovement.length() > .012 && p.y > .8) {
-            velocity.y += Math.max(0, -handMovement.y) * 9;
+        if (source !== "camera" && touchesFacility(p)) {
+          const handMovement = p.clone().sub(previousHands[i])
+            .sub(handSampleRigPosition).add(previousRigPosition);
+          if (handMovement.length() > .004) {
+            handMovement.clampLength(0, .22);
+            velocity.addScaledVector(handMovement, -2.7 * mods.speed);
+            velocity.clampLength(0, 8.5);
+            if (handMovement.y < -.012 && p.y > .8) {
+              velocity.y += -handMovement.y * 1.6;
+            }
           }
         }
         previousHands[i].copy(p);
@@ -1182,6 +1287,16 @@
         );
         lastLocalTrailAt = time;
       }
+      snowflakes.forEach((flake) => {
+        flake.object3D.position.y -= step * .32;
+        if (flake.object3D.position.y < .05) {
+          flake.object3D.position.set(
+            (Math.random() - .5) * 16,
+            4.8,
+            -30 + Math.random() * 36
+          );
+        }
+      });
 
       const player = new THREE.Vector3();
       const monster = new THREE.Vector3();
@@ -1216,6 +1331,9 @@
     }
 
     scene.addEventListener("loaded", () => {
+      handColliderBounds = Array.from(scene.querySelectorAll(".vr-collider"),
+        (entity) => new THREE.Box3().setFromObject(entity.object3D));
+      snowflakes = createSnowfall();
       scene.addEventListener("enter-vr", updateLocalAvatarView);
       scene.addEventListener("exit-vr", updateLocalAvatarView);
       scene.addEventListener("tick", tick);

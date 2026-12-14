@@ -149,7 +149,7 @@ function createGameServer() {
       position: {
         x: clamp(position.x, -8.65, 8.65),
         y: clamp(position.y, 0, 5),
-        z: clamp(position.z, -23.65, 6.65)
+        z: clamp(position.z, -30.65, 6.65)
       },
       yaw: clamp(yaw, -Math.PI * 2, Math.PI * 2),
       color: color.toLowerCase(),

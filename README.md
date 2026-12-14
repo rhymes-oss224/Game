@@ -33,6 +33,11 @@ direction. The local monkey body stays under the headset view; its head is
 hidden in first person so it cannot block your vision. Keyboard players can
 use WASD or the arrow keys.
 
+The expanded workshop map has an open winter lobby, a decorated tree, carpeted
+hallways, display bays, and an industrial service wing. VR hand pushes only
+apply while the tracked hand/controller is touching a solid surface, with
+momentum and room-scale collision against the map.
+
 ## Deploy
 
 Deploy this Node.js app on a host that supports persistent WebSocket connections
