@@ -23,20 +23,236 @@
       margin-top: 14px; padding: 10px 18px; font-size: 16px;
       border: 0; border-radius: 6px; cursor: pointer;
     }
+    #computerPanel {
+      position: fixed; z-index: 8; inset: 0; display: none;
+      align-items: center; justify-content: center;
+      background: #02060bcc; color: #eafff5;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    #computerPanel.open { display: flex; }
+    #computerWindow {
+      box-sizing: border-box; position: relative; overflow: hidden;
+      width: min(560px, calc(100vw - 32px)); padding: 22px;
+      border: 4px solid #33383a; border-radius: 3px;
+      background: radial-gradient(ellipse at center, #07100b 0%, #010302 78%);
+      box-shadow: 0 0 35px #46d5c155, inset 0 0 25px #000;
+      color: #d3ded5; font: 15px/1.45 "Courier New", monospace;
+      text-shadow: 0 0 5px currentColor;
+    }
+    #computerWindow::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(transparent 0 3px, #0003 4px);
+    }
+    #computerWindow h2 {
+      margin: 0 0 14px; color: #f0f4ee; text-align: center;
+      font-size: 23px; letter-spacing: 3px;
+    }
+    #computerWindow p { margin: 8px 0 12px; color: #7de89e; }
+    #computerWindow label { display: block; margin: 12px 0 5px; }
+    #computerWindow input, #computerWindow button {
+      box-sizing: border-box; min-height: 36px; padding: 6px 9px;
+      border: 1px solid #334239; border-radius: 2px;
+      background: #030805; color: #eafff5; font: inherit;
+    }
+    #serverCode { width: 100%; text-transform: uppercase; }
+    #computerWindow button { cursor: pointer; }
+    #computerWindow button:hover { border-color: #8effdb; color: #8effdb; }
+    #computerActions { display: flex; gap: 8px; margin-top: 10px; }
+    #computerActions button { flex: 1; }
+    .color-console {
+      display: grid; grid-template-columns: 115px minmax(0, 1fr);
+      gap: 18px; margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid #36443b;
+    }
+    .terminal-menu {
+      display: flex; flex-direction: column; gap: 5px;
+      padding: 5px 12px 5px 2px; border-right: 1px solid #465148;
+      color: #a4aaa5; font-size: 13px;
+    }
+    .terminal-menu .active { color: #f1f3ee; }
+    .color-view h3 {
+      margin: 0 0 8px; color: #e3e7e1; text-align: center;
+      font-size: 18px; font-weight: normal;
+    }
+    .color-channel {
+      display: grid !important; grid-template-columns: 20px 34px 42px;
+      align-items: center; gap: 5px; width: max-content;
+      margin: 3px 0 !important; font-size: 18px;
+    }
+    .color-channel .selector { visibility: hidden; color: #eee; }
+    .color-channel.selected .selector { visibility: visible; }
+    .color-channel.red label { color: #ff584c; }
+    .color-channel.green label { color: #42f070; }
+    .color-channel.blue label { color: #668dff; }
+    .color-channel input {
+      width: 42px; min-height: 30px !important; padding: 2px 4px !important;
+      border: 0 !important; color: #eee !important; font-size: 18px !important;
+      text-align: center; text-shadow: inherit;
+    }
+    #hexRow {
+      display: flex; align-items: center; gap: 6px;
+      margin-top: 10px; color: #8effdb; font-size: 12px;
+    }
+    #colorCode {
+      width: 100px; min-height: 30px !important; padding: 3px 5px !important;
+      text-transform: uppercase;
+    }
+    #characterColor { display: none; }
+    #roomStatus { min-height: 24px; color: #a9c8bf; }
+    #colorStatus { min-height: 22px; color: #ffcc85; font-size: 13px; }
+    #closeComputer { float: right; }
+    #modOpenButton {
+      display: none; position: fixed; z-index: 7; top: 12px; right: 12px;
+      padding: 10px 14px; border: 1px solid #46d5c1; border-radius: 5px;
+      background: #071018ee; color: #8effdb; font: 14px system-ui, sans-serif;
+      cursor: pointer;
+    }
+    #modOpenButton.available { display: block; }
+    #modPanel {
+      position: fixed; z-index: 9; inset: 0; display: none;
+      align-items: center; justify-content: center;
+      background: #02060bcc; color: #d3ded5;
+      font: 15px/1.5 "Courier New", monospace;
+    }
+    #modPanel.open { display: flex; }
+    #modWindow {
+      box-sizing: border-box; width: min(460px, calc(100vw - 32px));
+      padding: 22px; border: 3px solid #33383a;
+      background: radial-gradient(ellipse at center, #07100b 0%, #010302 78%);
+      box-shadow: 0 0 35px #46d5c155, inset 0 0 25px #000;
+      text-shadow: 0 0 5px currentColor;
+    }
+    #modHeader { display: flex; justify-content: space-between; align-items: center; }
+    #modHeader h2 { margin: 0; color: #8effdb; font-size: 19px; }
+    #modWindow p { color: #a9c8bf; }
+    #modWindow label { display: block; margin: 12px 0; }
+    .mod-slider { display: grid !important; grid-template-columns: 1fr 1.4fr 42px; gap: 10px; align-items: center; }
+    .mod-slider input { width: 100%; accent-color: #46d5c1; }
+    .mod-slider output { text-align: right; color: #8effdb; }
+    .mod-toggle { display: flex !important; align-items: center; gap: 10px; }
+    .mod-toggle input { accent-color: #46d5c1; }
+    #modColorRow { display: flex; align-items: center; gap: 12px; }
+    #modColor { width: 52px; height: 38px; padding: 3px !important; }
+    #modActions { display: flex; justify-content: space-between; margin-top: 18px; }
+    #modActions button, #closeModMenu {
+      min-height: 36px; padding: 6px 10px; border: 1px solid #334239;
+      background: #030805; color: #eafff5; font: inherit; cursor: pointer;
+    }
+    #modActions button:hover, #closeModMenu:hover { border-color: #8effdb; }
+    @media (max-width: 430px) {
+      #computerWindow { padding: 16px; font-size: 13px; }
+      .color-console { grid-template-columns: 85px minmax(0, 1fr); gap: 10px; }
+      .terminal-menu { padding-right: 8px; font-size: 11px; }
+      #modWindow { padding: 16px; font-size: 13px; }
+      .mod-slider { grid-template-columns: 1fr 1fr 38px; gap: 6px; }
+    }
   </style>
 </head>
 <body>
   <div id="hud">
     GLIMMER BELOW<br>
     Relics: <span id="count">0</span> / 5<br>
-    Explore quietly. Avoid the shadow.
+    WASD / arrows to move · Space to jump<br>
+    Use the computer to change servers or colour<br>
+    VR: swing and push your hands off surfaces
   </div>
   <div id="message">
     <div id="messageText"></div>
   </div>
+  <div id="computerPanel" aria-hidden="true">
+    <section id="computerWindow" role="dialog" aria-modal="true" aria-labelledby="computerTitle">
+      <button id="closeComputer" type="button" aria-label="Close computer">Close</button>
+      <h2 id="computerTitle">GillaOS</h2>
+      <p>Join the public server, or enter a code to join a private server. Friends need the same code.</p>
+      <div id="roomStatus" role="status">Connecting to the server...</div>
+      <form id="privateRoomForm">
+        <label for="serverCode">Private server code</label>
+        <input id="serverCode" type="text" maxlength="24" pattern="[A-Za-z0-9]{1,24}"
+               autocomplete="off" placeholder="Letters and numbers">
+        <div id="computerActions">
+          <button id="publicRoomButton" type="button">Join public</button>
+          <button type="submit">Join private</button>
+        </div>
+      </form>
+      <div class="color-console" aria-label="Gorilla colour settings">
+        <nav class="terminal-menu" aria-label="Computer menu">
+          <span>CODE</span>
+          <span class="active">&gt; COLOR</span>
+          <span>SETTINGS</span>
+        </nav>
+        <section class="color-view" aria-labelledby="colorHeading">
+          <h3 id="colorHeading">COLOR</h3>
+          <label class="color-channel red selected" for="redChannel">
+            <span class="selector" aria-hidden="true">&gt;</span><span>R:</span>
+            <input id="redChannel" type="number" min="0" max="9" step="1" value="1"
+                   aria-label="Red channel, zero to nine">
+          </label>
+          <label class="color-channel green" for="greenChannel">
+            <span class="selector" aria-hidden="true">&gt;</span><span>G:</span>
+            <input id="greenChannel" type="number" min="0" max="9" step="1" value="6"
+                   aria-label="Green channel, zero to nine">
+          </label>
+          <label class="color-channel blue" for="blueChannel">
+            <span class="selector" aria-hidden="true">&gt;</span><span>B:</span>
+            <input id="blueChannel" type="number" min="0" max="9" step="1" value="4"
+                   aria-label="Blue channel, zero to nine">
+          </label>
+          <div id="hexRow">
+            <label for="colorCode">HEX:</label>
+            <input id="colorCode" type="text" value="#20A737" maxlength="7"
+                   pattern="#?[\da-fA-F]{6}" aria-label="Hex colour code">
+          </div>
+        </section>
+      </div>
+      <div id="colorStatus" role="status"></div>
+      <div id="hiddenColorPicker">
+        <input id="characterColor" type="color" value="#20a737">
+      </div>
+    </section>
+  </div>
+  <button id="modOpenButton" type="button" aria-hidden="true">PRIVATE MODS · M</button>
+  <div id="modPanel" aria-hidden="true">
+    <section id="modWindow" role="dialog" aria-modal="true" aria-labelledby="modTitle">
+      <header id="modHeader">
+        <h2 id="modTitle">PRIVATE SERVER MODS</h2>
+        <button id="closeModMenu" type="button">Close</button>
+      </header>
+      <p>These settings apply only in your private room.</p>
+      <label class="mod-slider" for="speedMod">
+        <span>Move speed</span>
+        <input id="speedMod" type="range" min="0.5" max="3" step="0.1" value="1">
+        <output id="speedValue">1.0x</output>
+      </label>
+      <label class="mod-slider" for="jumpMod">
+        <span>Jump height</span>
+        <input id="jumpMod" type="range" min="0.5" max="3" step="0.1" value="1">
+        <output id="jumpValue">1.0x</output>
+      </label>
+      <label class="mod-slider" for="gravityMod">
+        <span>Gravity</span>
+        <input id="gravityMod" type="range" min="0.2" max="2" step="0.1" value="1">
+        <output id="gravityValue">1.0x</output>
+      </label>
+      <label class="mod-toggle"><input id="glowMod" type="checkbox"> Glow aura</label>
+      <label class="mod-toggle"><input id="trailMod" type="checkbox"> Colour trail</label>
+      <label for="modColor">Gorilla colour</label>
+      <div id="modColorRow">
+        <input id="modColor" type="color" value="#20a737">
+        <span id="modColorValue">#20A737</span>
+      </div>
+      <div id="modActions">
+        <button id="resetMods" type="button">Reset mods</button>
+      </div>
+    </section>
+  </div>
 
   <a-scene background="color: #09121c"
            renderer="colorManagement: true; antialias: true">
+
+    <a-assets>
+      <img id="gorillaCharacter" src="assets/gorilla.png">
+      <img id="gorillaColorMask" src="assets/gorilla-color-mask.png">
+    </a-assets>
 
     <a-entity light="type: ambient; intensity: .35; color: #9bb8cc"></a-entity>
     <a-entity light="type: point; intensity: 1.1; distance: 13; color: #7ee7d0"
@@ -54,15 +270,61 @@
     <a-box position="9 2.5 -8" width=".4" height="5" depth="30"
            material="color: #1b282f"></a-box>
 
+    <!-- Warm spawn lobby -->
+    <a-box position="0 .025 2" width="17.2" height=".05" depth="10"
+           material="color: #62594f; roughness: .95"></a-box>
+    <a-box position="0 5 2" width="17.2" height=".1" depth="10"
+           material="color: #3b3733"></a-box>
+    <a-box position="-8.78 2.6 2" width=".08" height="4.8" depth="9.8"
+           material="color: #5a534c; roughness: .9"></a-box>
+    <a-box position="8.78 2.6 2" width=".08" height="4.8" depth="9.8"
+           material="color: #5a534c; roughness: .9"></a-box>
+    <a-box position="-8.64 .2 2" width=".18" height=".4" depth="10"
+           material="color: #252421"></a-box>
+    <a-box position="8.64 .2 2" width=".18" height=".4" depth="10"
+           material="color: #252421"></a-box>
+
+    <!-- Warm wall lanterns -->
+    <a-box position="-8.57 3.7 2.8" width=".12" height=".5" depth=".28"
+           material="color: #ffbd62; emissive: #ff8f2f"></a-box>
+    <a-box position="8.57 3.7 2.8" width=".12" height=".5" depth=".28"
+           material="color: #ffbd62; emissive: #ff8f2f"></a-box>
+    <a-entity light="type: point; intensity: 1.6; distance: 9; color: #ffb45f"
+              position="-7.9 3.7 2.8"></a-entity>
+    <a-entity light="type: point; intensity: 1.6; distance: 9; color: #ffb45f"
+              position="7.9 3.7 2.8"></a-entity>
+
     <!-- Interior partitions make corridors to explore -->
     <a-box position="-4 1.5 -4" width="5" height="3" depth=".35"
-           material="color: #29383e"></a-box>
+           material="color: #514b45"></a-box>
+    <a-box position="5.75 1.5 -4" width="6.5" height="3" depth=".35"
+           material="color: #514b45"></a-box>
     <a-box position="4 1.5 -8" width="5" height="3" depth=".35"
            material="color: #29383e"></a-box>
     <a-box position="-2 1.5 -13" width=".35" height="3" depth="6"
            material="color: #29383e"></a-box>
     <a-box position="5 1.5 -17" width=".35" height="3" depth="5"
            material="color: #29383e"></a-box>
+
+    <!-- Framed facility entrance and spawn sign -->
+    <a-box position="-1.55 1.55 -3.76" width=".14" height="3.1" depth=".18"
+           material="color: #302d29"></a-box>
+    <a-box position="2.55 1.55 -3.76" width=".14" height="3.1" depth=".18"
+           material="color: #302d29"></a-box>
+    <a-box position=".5 3.08 -3.76" width="4.2" height=".16" depth=".18"
+           material="color: #302d29"></a-box>
+    <a-box position="-1.43 1.55 -3.64" width=".035" height="2.9" depth=".035"
+           material="color: #d99748; emissive: #73401b"></a-box>
+    <a-box position="2.43 1.55 -3.64" width=".035" height="2.9" depth=".035"
+           material="color: #d99748; emissive: #73401b"></a-box>
+    <a-box position=".5 3.12 -3.64" width="3.9" height=".035" depth=".035"
+           material="color: #d99748; emissive: #73401b"></a-box>
+    <a-text value="FACILITY" position=".5 3.35 -3.73" align="center"
+            color="#ffbd62" width="3.2" shader="msdf"></a-text>
+    <a-text value="SPAWN" position="5.6 4.25 -3.77" align="center"
+            color="#d5c5a6" width="5.5" shader="msdf"></a-text>
+    <a-box position="5.6 4.15 -3.82" width="2.2" height=".025" depth=".04"
+           material="color: #a08a6b"></a-box>
 
     <!-- Colored emergency lights -->
     <a-box position="-8.7 4.3 -4" width=".08" height=".08" depth="2"
@@ -71,6 +333,23 @@
            material="color: #88aaff; emissive: #334477"></a-box>
     <a-box position="0 4.3 -22" width="3" height=".08" depth=".08"
            material="color: #46d5c1; emissive: #16776b"></a-box>
+
+    <!-- Server computer -->
+    <a-box position="-2 .55 -1" width="2.2" height="1.1" depth="1.1"
+           material="color: #252e34; roughness: .8"></a-box>
+    <a-box position="-2 1.42 -1.43" width="1.55" height="1.05" depth=".12"
+           material="color: #141d22; roughness: .6"></a-box>
+    <a-plane id="computerScreen" class="computer-screen"
+             position="-2 1.45 -1.355" width="1.38" height=".82"
+             material="color: #071018; emissive: #071018">
+    </a-plane>
+    <a-text value="SERVER TERMINAL&#10;CLICK TO JOIN"
+            position="-2 1.53 -1.34" align="center" color="#8effdb"
+            width="2.6" shader="msdf"></a-text>
+    <a-cylinder position="-2 .98 -1.43" radius=".07" height=".25"
+                material="color: #4a5558"></a-cylinder>
+    <a-box position="-2 .91 -1.4" width=".48" height=".06" depth=".3"
+           material="color: #4a5558"></a-box>
 
     <!-- Crates and old equipment -->
     <a-box position="2 .65 -3" width="1.3" height="1.3" depth="1.3"
@@ -82,11 +361,31 @@
 
     <!-- Player rig -->
     <a-entity id="rig" position="0 0 2">
+      <a-image id="playerCharacter"
+               src="#gorillaCharacter"
+               width="1.1"
+               height=".86"
+               position="0 1.05 -.65"
+               transparent="true"
+               alpha-test=".05">
+      </a-image>
+      <a-image id="playerColorLayer"
+               src="#gorillaColorMask"
+               width="1.1"
+               height=".86"
+               position="0 1.05 -.645"
+               transparent="true">
+      </a-image>
+      <a-sphere id="playerGlow" position="0 1.15 -.72"
+                radius=".62" scale="1.15 1.3 .18" visible="false"
+                material="color: #20a737; emissive: #20a737; opacity: .38;
+                          transparent: true; wireframe: true; side: double">
+      </a-sphere>
       <a-camera id="camera" position="0 1.55 0"
-                wasd-controls="acceleration: 28"
+                wasd-controls="enabled: false"
                 look-controls="pointerLockEnabled: true">
         <a-entity cursor="rayOrigin: mouse; fuse: false"
-                  raycaster="objects: .relic; far: 15"
+                  raycaster="objects: .relic, .computer-screen; far: 15"
                   position="0 0 -1"
                   geometry="primitive: ring; radiusInner: .008; radiusOuter: .014"
                   material="color: #b9fff0; shader: flat"></a-entity>
@@ -126,10 +425,25 @@
     const scene = document.querySelector("a-scene");
     const rig = document.querySelector("#rig");
     const camera = document.querySelector("#camera");
+    const playerCharacter = document.querySelector("#playerCharacter");
+    const playerColorLayer = document.querySelector("#playerColorLayer");
+    const playerGlow = document.querySelector("#playerGlow");
     const creature = document.querySelector("#creature");
+    const computerPanel = document.querySelector("#computerPanel");
+    const modPanel = document.querySelector("#modPanel");
+    const modOpenButton = document.querySelector("#modOpenButton");
+    const serverCodeInput = document.querySelector("#serverCode");
+    const characterColorInput = document.querySelector("#characterColor");
+    const modColorInput = document.querySelector("#modColor");
+    const roomStatus = document.querySelector("#roomStatus");
     const hands = [
       document.querySelector("#leftHand"),
       document.querySelector("#rightHand")
+    ];
+    const colorChannels = [
+      document.querySelector("#redChannel"),
+      document.querySelector("#greenChannel"),
+      document.querySelector("#blueChannel")
     ];
     const markers = [
       document.querySelector("#leftMarker"),
@@ -137,9 +451,352 @@
     ];
     const previousHands = [new THREE.Vector3(), new THREE.Vector3()];
     const velocity = new THREE.Vector3();
+    const mods = { speed: 1, jump: 1, gravity: 1, glow: false, trail: false };
     let initialized = [false, false];
     let collected = 0;
     let ended = false;
+    const keys = new Set();
+    const remotePlayers = new Map();
+    let activeRoom = { roomType: "public", code: "" };
+    let socket;
+    let reconnectTimer;
+    let joinedRoom = false;
+    let lastNetworkUpdate = 0;
+    let lastLocalTrailAt = 0;
+
+    window.addEventListener("keydown", (event) => {
+      if (event.code === "Escape") {
+        if (computerPanel.classList.contains("open")) closeComputer();
+        if (modPanel.classList.contains("open")) closeModMenu();
+        return;
+      }
+      if (event.target instanceof HTMLInputElement ||
+          computerPanel.classList.contains("open") ||
+          modPanel.classList.contains("open")) return;
+      if (event.code === "Space" || event.code.startsWith("Key") ||
+          event.code.startsWith("Arrow")) {
+        event.preventDefault();
+      }
+      if (event.code === "KeyM" && joinedRoom && activeRoom.roomType === "private") {
+        toggleModMenu();
+        return;
+      }
+      if (!event.repeat && event.code === "Space" && rig.object3D.position.y <= .01) {
+        velocity.y = 4.2 * mods.jump;
+      }
+      keys.add(event.code);
+    });
+    window.addEventListener("keyup", (event) => keys.delete(event.code));
+    window.addEventListener("blur", () => keys.clear());
+
+    function setRoomStatus(text) {
+      roomStatus.textContent = text;
+    }
+
+    function setCharacterColor(color) {
+      playerColorLayer.setAttribute("material", "color", color);
+      playerGlow.setAttribute("material", "color", color);
+      playerGlow.setAttribute("material", "emissive", color);
+      characterColorInput.value = color;
+      modColorInput.value = color;
+      document.querySelector("#colorCode").value = color.toUpperCase();
+      document.querySelector("#modColorValue").textContent = color.toUpperCase();
+      colorChannels.forEach((channel, index) => {
+        const byte = Number.parseInt(color.slice(1 + index * 2, 3 + index * 2), 16);
+        channel.value = Math.round(byte / 255 * 9);
+      });
+      document.querySelector("#colorStatus").textContent = "";
+      localStorage.setItem("gorillaColor", color);
+    }
+
+    const savedColor = localStorage.getItem("gorillaColor");
+    const initialColor = /^#[\da-f]{6}$/i.test(savedColor || "") ? savedColor : "#20a737";
+    setCharacterColor(initialColor);
+
+    function openComputer() {
+      computerPanel.classList.add("open");
+      computerPanel.setAttribute("aria-hidden", "false");
+      if (document.pointerLockElement) document.exitPointerLock();
+      serverCodeInput.focus();
+    }
+
+    function closeComputer() {
+      computerPanel.classList.remove("open");
+      computerPanel.setAttribute("aria-hidden", "true");
+    }
+
+    function closeModMenu() {
+      modPanel.classList.remove("open");
+      modPanel.setAttribute("aria-hidden", "true");
+    }
+
+    function toggleModMenu() {
+      if (!joinedRoom || activeRoom.roomType !== "private") return;
+      if (modPanel.classList.contains("open")) {
+        closeModMenu();
+      } else {
+        modPanel.classList.add("open");
+        modPanel.setAttribute("aria-hidden", "false");
+        if (document.pointerLockElement) document.exitPointerLock();
+      }
+    }
+
+    function setModsAvailable(available) {
+      modOpenButton.classList.toggle("available", available);
+      modOpenButton.setAttribute("aria-hidden", String(!available));
+      if (!available) {
+        closeModMenu();
+        resetMods();
+      }
+    }
+
+    function applyMods() {
+      mods.speed = Number(document.querySelector("#speedMod").value);
+      mods.jump = Number(document.querySelector("#jumpMod").value);
+      mods.gravity = Number(document.querySelector("#gravityMod").value);
+      mods.glow = document.querySelector("#glowMod").checked;
+      mods.trail = document.querySelector("#trailMod").checked;
+
+      for (const [id, value] of [
+        ["speedValue", mods.speed],
+        ["jumpValue", mods.jump],
+        ["gravityValue", mods.gravity]
+      ]) {
+        document.querySelector(`#${id}`).textContent = `${value.toFixed(1)}x`;
+      }
+      playerGlow.setAttribute("visible", mods.glow);
+      sendPlayerState();
+    }
+
+    function resetMods() {
+      document.querySelector("#speedMod").value = "1";
+      document.querySelector("#jumpMod").value = "1";
+      document.querySelector("#gravityMod").value = "1";
+      document.querySelector("#glowMod").checked = false;
+      document.querySelector("#trailMod").checked = false;
+      applyMods();
+    }
+
+    document.querySelector("#computerScreen").addEventListener("click", openComputer);
+    document.querySelector("#closeComputer").addEventListener("click", closeComputer);
+    modOpenButton.addEventListener("click", toggleModMenu);
+    document.querySelector("#closeModMenu").addEventListener("click", closeModMenu);
+    document.querySelector("#resetMods").addEventListener("click", resetMods);
+    for (const id of ["speedMod", "jumpMod", "gravityMod", "glowMod", "trailMod"]) {
+      document.querySelector(`#${id}`).addEventListener("input", applyMods);
+      document.querySelector(`#${id}`).addEventListener("change", applyMods);
+    }
+    modColorInput.addEventListener("input", () => {
+      setCharacterColor(modColorInput.value);
+      sendPlayerState();
+    });
+    function updateColorFromChannels() {
+      const values = colorChannels.map((channel) =>
+        channel.value === "" ? NaN : Number(channel.value)
+      );
+      if (!values.every((value) => Number.isInteger(value) && value >= 0 && value <= 9)) {
+        document.querySelector("#colorStatus").textContent =
+          "RGB values must each be a number from 0 to 9.";
+        return;
+      }
+      const color = values.map((value) =>
+        Math.round(value * 255 / 9).toString(16).padStart(2, "0")
+      ).join("");
+      setCharacterColor(`#${color}`);
+    }
+
+    colorChannels.forEach((channel) => {
+      channel.addEventListener("input", updateColorFromChannels);
+      channel.addEventListener("focus", () => {
+        document.querySelectorAll(".color-channel").forEach((row) =>
+          row.classList.toggle("selected", row.contains(channel))
+        );
+      });
+    });
+    document.querySelector("#colorCode").addEventListener("change", (event) => {
+      const value = event.target.value.trim();
+      const normalized = value.startsWith("#") ? value : `#${value}`;
+      if (!/^#[\da-f]{6}$/i.test(normalized)) {
+        document.querySelector("#colorStatus").textContent =
+          "Enter a hex colour such as #20A737.";
+        return;
+      }
+      setCharacterColor(normalized.toLowerCase());
+    });
+    document.querySelector("#publicRoomButton").addEventListener("click", () => {
+      activeRoom = { roomType: "public", code: "" };
+      joinSelectedRoom();
+    });
+    document.querySelector("#privateRoomForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const code = serverCodeInput.value.trim();
+      if (!/^[a-z0-9]{1,24}$/i.test(code)) {
+        setRoomStatus("Use 1–24 letters or numbers for the private code.");
+        serverCodeInput.focus();
+        return;
+      }
+      activeRoom = { roomType: "private", code: code.toUpperCase() };
+      joinSelectedRoom();
+    });
+
+    function joinSelectedRoom() {
+      clearRemotePlayers();
+      joinedRoom = false;
+      setModsAvailable(false);
+      if (socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type: "join", ...activeRoom }));
+        const label = activeRoom.roomType === "public" ? "public" : `private ${activeRoom.code}`;
+        setRoomStatus(`Joining ${label} server...`);
+      } else {
+        setRoomStatus("Connecting; your room will be joined when the server is ready.");
+      }
+    }
+
+    function serverAddress() {
+      const configured = new URLSearchParams(location.search).get("server");
+      if (configured) return configured;
+      const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+      return `${protocol}//${location.hostname}:3000`;
+    }
+
+    function connectToGameServer() {
+      clearTimeout(reconnectTimer);
+      socket = new WebSocket(serverAddress());
+      socket.addEventListener("open", () => {
+        setRoomStatus("Connected. Joining your server...");
+        joinSelectedRoom();
+      });
+      socket.addEventListener("message", (event) => {
+        const message = JSON.parse(event.data);
+        if (message.type === "roomJoined") {
+          socket.id = message.id;
+          joinedRoom = true;
+          const label = message.room.type === "public"
+            ? "public"
+            : `private ${message.room.code}`;
+          setRoomStatus(`Joined ${label} server · ${message.peers.length + 1} player(s)`);
+          setModsAvailable(message.room.type === "private");
+          message.peers.forEach(addRemotePlayer);
+          sendPlayerState();
+        } else if (message.type === "playerJoined") {
+          addRemotePlayer(message.player);
+          updatePlayerCount();
+        } else if (message.type === "playerState") {
+          updateRemotePlayer(message.player);
+        } else if (message.type === "playerLeft") {
+          removeRemotePlayer(message.id);
+          updatePlayerCount();
+        } else if (message.type === "error") {
+          setRoomStatus(message.message);
+        }
+      });
+      socket.addEventListener("close", () => {
+        joinedRoom = false;
+        clearRemotePlayers();
+        setModsAvailable(false);
+        setRoomStatus("Server disconnected. Reconnecting...");
+        reconnectTimer = setTimeout(connectToGameServer, 3000);
+      });
+      socket.addEventListener("error", () => setRoomStatus("Can't reach the game server. Retrying..."));
+    }
+
+    function sendPlayerState() {
+      if (!joinedRoom || socket?.readyState !== WebSocket.OPEN) return;
+      const position = rig.object3D.position;
+      socket.send(JSON.stringify({
+        type: "state",
+        position: { x: position.x, y: rig.object3D.position.y, z: position.z },
+        yaw: camera.object3D.rotation.y,
+        color: characterColorInput.value,
+        glow: mods.glow,
+        trail: mods.trail
+      }));
+    }
+
+    function addRemotePlayer(player) {
+      if (!player || player.id === socket?.id || remotePlayers.has(player.id)) return;
+      const avatar = document.createElement("a-entity");
+      const image = document.createElement("a-image");
+      const colorLayer = document.createElement("a-image");
+      const glow = document.createElement("a-sphere");
+      image.setAttribute("src", "#gorillaCharacter");
+      image.setAttribute("width", "1.1");
+      image.setAttribute("height", ".86");
+      image.setAttribute("position", "0 1.05 -.65");
+      image.setAttribute("transparent", "true");
+      image.setAttribute("alpha-test", ".05");
+      colorLayer.setAttribute("src", "#gorillaColorMask");
+      colorLayer.setAttribute("width", "1.1");
+      colorLayer.setAttribute("height", ".86");
+      colorLayer.setAttribute("position", "0 1.05 -.645");
+      colorLayer.setAttribute("transparent", "true");
+      glow.setAttribute("position", "0 1.15 -.72");
+      glow.setAttribute("radius", ".62");
+      glow.setAttribute("scale", "1.15 1.3 .18");
+      glow.setAttribute("visible", "false");
+      glow.setAttribute("material",
+        "color: #20a737; emissive: #20a737; opacity: .38; transparent: true; wireframe: true; side: double");
+      avatar.appendChild(image);
+      avatar.appendChild(colorLayer);
+      avatar.appendChild(glow);
+      scene.appendChild(avatar);
+      remotePlayers.set(player.id, { entity: avatar, colorLayer, glow, lastTrailAt: 0 });
+      updateRemotePlayer(player);
+    }
+
+    function updateRemotePlayer(player) {
+      const remote = remotePlayers.get(player.id);
+      if (!remote) return;
+      const previousPosition = remote.entity.object3D.position.clone();
+      remote.entity.object3D.position.set(
+        player.position.x, player.position.y, player.position.z
+      );
+      remote.entity.object3D.rotation.y = player.yaw;
+      remote.colorLayer.setAttribute("material", "color", player.color);
+      remote.glow.setAttribute("material", "color", player.color);
+      remote.glow.setAttribute("material", "emissive", player.color);
+      remote.glow.setAttribute("visible", player.glow === true);
+      if (player.trail === true &&
+          previousPosition.distanceToSquared(remote.entity.object3D.position) > .0004) {
+        const now = performance.now();
+        if (now - remote.lastTrailAt >= 120) {
+          const position = remote.entity.object3D.position.clone();
+          position.y += .65;
+          spawnTrail(position, player.color);
+          remote.lastTrailAt = now;
+        }
+      }
+    }
+
+    function removeRemotePlayer(id) {
+      const remote = remotePlayers.get(id);
+      if (!remote) return;
+      remote.entity.remove();
+      remotePlayers.delete(id);
+    }
+
+    function spawnTrail(position, color) {
+      const particle = document.createElement("a-sphere");
+      particle.setAttribute("radius", ".045");
+      particle.setAttribute("position",
+        `${position.x} ${position.y} ${position.z}`);
+      particle.setAttribute("material",
+        `color: ${color}; emissive: ${color}; opacity: .7; transparent: true`);
+      particle.setAttribute("animation__fade",
+        "property: material.opacity; from: .7; to: 0; dur: 700; easing: linear");
+      scene.appendChild(particle);
+      setTimeout(() => particle.remove(), 750);
+    }
+
+    function clearRemotePlayers() {
+      remotePlayers.forEach(({ entity }) => entity.remove());
+      remotePlayers.clear();
+    }
+
+    function updatePlayerCount() {
+      const label = activeRoom.roomType === "public" ? "public" : `private ${activeRoom.code}`;
+      setRoomStatus(`Joined ${label} server · ${remotePlayers.size + 1} player(s)`);
+    }
 
     const relicPositions = [
       [-6, .8, -3], [6, 1, -6], [0, .8, -10], [-6, .9, -17], [6, 1, -23]
@@ -188,9 +845,13 @@
       // Approximate solid surfaces for the trunks/partitions and crates.
       const blocks = [
         [-4, 1.5, -4, 2.7, 1.9, .55],
+        [5.75, 1.5, -4, 6.5, 1.9, .55],
         [4, 1.5, -8, 2.7, 1.9, .55],
         [-2, 1.5, -13, .55, 1.9, 6.5],
         [5, 1.5, -17, .55, 1.9, 5.5],
+        [-1.55, 1.55, -3.76, .14, 3.1, .18],
+        [2.55, 1.55, -3.76, .14, 3.1, .18],
+        [-2, .55, -1, 2.2, 1.1, 1.1],
         [2, .65, -3, 1.5, 1.5, 1.5],
         [-6, .55, -11, 1.3, 1.3, 1.3]
       ];
@@ -200,12 +861,61 @@
       );
     }
 
+    function canOccupy(position) {
+      if (position.x < -8.65 || position.x > 8.65 ||
+          position.z < -23.65 || position.z > 6.65) return false;
+
+      const blocks = [
+        [-4, 1.5, -4, 2.7, 1.9, .55],
+        [5.75, 1.5, -4, 6.5, 1.9, .55],
+        [4, 1.5, -8, 2.7, 1.9, .55],
+        [-2, 1.5, -13, .55, 1.9, 6.5],
+        [5, 1.5, -17, .55, 1.9, 5.5],
+        [-1.55, 1.55, -3.76, .14, 3.1, .18],
+        [2.55, 1.55, -3.76, .14, 3.1, .18],
+        [-2, .55, -1, 2.2, 1.1, 1.1],
+        [2, .65, -3, 1.5, 1.5, 1.5],
+        [-6, .55, -11, 1.3, 1.3, 1.3],
+        [6, .45, -21, 1.1, .9, 1.1]
+      ];
+      return !blocks.some(([x,y,z,w,h,d]) =>
+        position.y + 1.55 >= y - h/2 &&
+        position.y + .2 <= y + h/2 &&
+        Math.abs(position.x-x) < w/2 + .35 &&
+        Math.abs(position.z-z) < d/2 + .35
+      );
+    }
+
     function tick(time, dt) {
       if (ended || !dt || dt > 100) return;
       const step = Math.min(dt / 1000, .05);
 
+      // Desktop: move the rig from the camera heading, rather than sliding
+      // the camera away from it. This keeps hand and head tracking aligned.
+      const forward = (keys.has("KeyW") || keys.has("ArrowUp") ? 1 : 0) -
+                      (keys.has("KeyS") || keys.has("ArrowDown") ? 1 : 0);
+      const strafe = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) -
+                     (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
+      if (forward || strafe) {
+        const yaw = camera.object3D.rotation.y;
+        const move = new THREE.Vector3(
+          strafe * Math.cos(yaw) - forward * Math.sin(yaw),
+          0,
+          -strafe * Math.sin(yaw) - forward * Math.cos(yaw)
+        ).normalize().multiplyScalar(3.2 * mods.speed);
+        velocity.x += (move.x - velocity.x) * Math.min(1, step * 10);
+        velocity.z += (move.z - velocity.z) * Math.min(1, step * 10);
+      }
+
+      playerCharacter.object3D.rotation.y = camera.object3D.rotation.y;
+      playerColorLayer.object3D.rotation.y = camera.object3D.rotation.y;
+      const moving = velocity.x * velocity.x + velocity.z * velocity.z > .12;
+      const characterY = 1.05 + (moving ? Math.sin(time * .012) * .035 : 0);
+      playerCharacter.object3D.position.y = characterY;
+      playerColorLayer.object3D.position.y = characterY;
+
       // VR hand-push approximation: planted hands push the rig opposite
-      // their movement. Desktop movement comes from WASD-controls.
+      // their movement. Swinging both hands produces Gorilla-style locomotion.
       hands.forEach((hand, i) => {
         if (hand.object3D.visible) {
           hand.object3D.getWorldPosition(markers[i].object3D.position);
@@ -224,16 +934,50 @@
           return;
         }
         if (touchesFacility(p)) {
-          velocity.addScaledVector(p.clone().sub(previousHands[i]), -1.5);
+          const handMovement = p.clone().sub(previousHands[i]);
+          velocity.addScaledVector(
+            handMovement, -Math.min(2.4, 1.5 / step) * mods.speed
+          );
+          if (handMovement.length() > .012 && p.y > .8) {
+            velocity.y += Math.max(0, -handMovement.y) * 2.8;
+          }
         }
         previousHands[i].copy(p);
       });
 
+      if (rig.object3D.position.y > 0 || velocity.y > 0) {
+        velocity.y -= 9.8 * mods.gravity * step;
+      }
       velocity.multiplyScalar(Math.pow(.985, step * 60));
-      rig.object3D.position.addScaledVector(velocity, step);
+      const horizontalVelocity = new THREE.Vector3(velocity.x, 0, velocity.z);
+      const previousPosition = rig.object3D.position.clone();
+
+      const nextX = previousPosition.clone();
+      nextX.x += horizontalVelocity.x * step;
+      if (canOccupy(nextX)) rig.object3D.position.x = nextX.x;
+      else velocity.x = 0;
+
+      const nextZ = previousPosition.clone();
+      nextZ.x = rig.object3D.position.x;
+      nextZ.z += horizontalVelocity.z * step;
+      if (canOccupy(nextZ)) rig.object3D.position.z = nextZ.z;
+      else velocity.z = 0;
+
+      rig.object3D.position.y += velocity.y * step;
       if (rig.object3D.position.y < 0) {
         rig.object3D.position.y = 0;
         velocity.y = Math.max(0, velocity.y);
+      }
+      if (mods.trail && moving && time - lastLocalTrailAt >= 120) {
+        spawnTrail(
+          new THREE.Vector3(
+            rig.object3D.position.x,
+            rig.object3D.position.y + .65,
+            rig.object3D.position.z
+          ),
+          characterColorInput.value
+        );
+        lastLocalTrailAt = time;
       }
 
       const player = new THREE.Vector3();
@@ -260,9 +1004,17 @@
         relic.object3D.getWorldPosition(pos);
         if (player.distanceTo(pos) < .8) collect(relic);
       });
+
+      if (time - lastNetworkUpdate >= 100) {
+        lastNetworkUpdate = time;
+        sendPlayerState();
+      }
     }
 
-    scene.addEventListener("loaded", () => scene.addEventListener("tick", tick));
+    scene.addEventListener("loaded", () => {
+      scene.addEventListener("tick", tick);
+      connectToGameServer();
+    });
   </script>
 </body>
 </html>

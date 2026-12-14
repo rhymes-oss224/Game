@@ -1,2 +1,37 @@
-# Game
-Game
+# Glimmer Below
+
+## Run locally
+
+Install Node.js, then run:
+
+```sh
+npm install
+npm start
+```
+
+Open `http://localhost:3000`. The game and multiplayer server are served from
+the same process. Other players can join the public room or enter the same
+letters-and-numbers code in the computer to meet in a private room. Codes are
+case-insensitive and can be up to 24 characters. Private rooms are not listed;
+anyone who knows the code can join.
+
+Use the computer's RGB values or enter a six-digit hex colour (for example,
+`#20A737`) to recolour your gorilla. Your colour is saved in this browser and
+shown to other players in your room. In a private room, press **M** or use the
+**Private Mods** button to adjust movement speed, jump height, gravity, glow,
+trail, and colour. Mod settings are disabled in the public room; glow and trail
+are visible to your private-room friends.
+
+## Deploy
+
+Deploy this Node.js app on a host that supports persistent WebSocket connections
+and serves the app over HTTPS. The app listens on the port provided by the
+`PORT` environment variable (or port 3000 locally). If the game page is hosted
+separately, add `?server=wss://your-game-host.example` to its URL to point the
+client at the multiplayer server.
+
+Rooms live in server memory and disappear when the server restarts. Each room
+supports up to 32 players. Private room codes are shared access codes, not
+accounts or encrypted secrets; use a code only with people you intend to join.
+
+Run the test suite with `npm test`.
