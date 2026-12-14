@@ -9,8 +9,8 @@ const MAX_PLAYERS_PER_ROOM = 32;
 const MAX_MESSAGE_BYTES = 2048;
 const COLOR_PATTERN = /^#[\da-f]{6}$/i;
 const DEFAULT_HANDS = [
-  { x: -0.62, y: 0.68, z: 0.12 },
-  { x: 0.62, y: 0.68, z: 0.12 }
+  { x: -1.22, y: 1.45, z: 0 },
+  { x: 1.22, y: 1.45, z: 0 }
 ];
 
 function clamp(value, min, max) {
@@ -29,7 +29,8 @@ function createGameServer() {
     const pathname = new URL(request.url, "http://localhost").pathname;
     const files = {
       "/": ["index.html", "text/html; charset=utf-8"],
-      "/index.html": ["index.html", "text/html; charset=utf-8"]
+      "/index.html": ["index.html", "text/html; charset=utf-8"],
+      "/assets/fangame-playermodel.glb": ["assets/fangame-playermodel.glb", "model/gltf-binary"]
     };
     const entry = files[pathname];
     if (request.method !== "GET" || !entry) {

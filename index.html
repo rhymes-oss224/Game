@@ -13,6 +13,7 @@
       background: #071018dd; color: #eafff5;
       font: 15px/1.5 system-ui, sans-serif; pointer-events: none;
     }
+    #hud a { color: #8effdb; pointer-events: auto; }
     #message {
       position: fixed; z-index: 6; inset: 0; display: none;
       align-items: center; justify-content: center; text-align: center;
@@ -155,6 +156,8 @@
     WASD / arrows to move · Space to jump<br>
     Touch: swipe to push · VR: plant hands, then push off surfaces<br>
     Use the computer to change servers or colour<br>
+    Avatar: <a href="https://sketchfab.com/3d-models/fangame-playermodel-b6e8ee577ce74b979dbd3ed4e42871f6"
+              target="_blank" rel="noopener noreferrer">groundednewb · CC BY</a>
   </div>
   <div id="message">
     <div id="messageText"></div>
@@ -249,6 +252,9 @@
   <a-scene background="color: #09121c"
            webxr="optionalFeatures: hand-tracking"
            renderer="colorManagement: true; antialias: true">
+    <a-assets>
+      <a-asset-item id="monkeyModel" src="assets/fangame-playermodel.glb"></a-asset-item>
+    </a-assets>
 
     <a-entity light="type: ambient; intensity: .7; color: #d3c5ad"></a-entity>
     <a-entity light="type: point; intensity: 2.8; distance: 18; color: #ffd2a0"
@@ -415,100 +421,17 @@
               material="color: #c7f2e4"></a-entity>
   </a-scene>
 
-  <template id="monkeyAvatarTemplate">
-    <a-entity class="monkey-avatar">
-      <a-sphere class="fur monkey-body" position="0 1.03 0"
-                radius=".42" scale="1.1 1.2 .78"
-                material="color: #c47845; roughness: .88"></a-sphere>
-      <a-sphere class="monkey-shirt" position="0 1.02 .29"
-                radius=".28" scale="1.05 1.15 .28"
-                material="color: #277d83; roughness: .85"></a-sphere>
-      <a-sphere class="fur monkey-head monkey-head-part" position="0 1.78 0"
-                radius=".39" scale="1 .98 .9"
-                material="color: #c47845; roughness: .88"></a-sphere>
-      <a-sphere class="monkey-face monkey-head-part" position="0 1.7 .3"
-                radius=".24" scale="1.12 .82 .45"
-                material="color: #f0c99b; roughness: .9"></a-sphere>
-      <a-sphere class="monkey-muzzle monkey-head-part" position="0 1.58 .4"
-                radius=".14" scale="1.2 .75 .55"
-                material="color: #b8795b; roughness: .9"></a-sphere>
-      <a-sphere class="monkey-head-part" position="0 1.64 .51" radius=".055"
-                material="color: #392b27; roughness: .8"></a-sphere>
-      <a-sphere class="monkey-head-part" position="-.13 1.84 .31" radius=".065"
-                material="color: #f8f2e8"></a-sphere>
-      <a-sphere class="monkey-head-part" position=".13 1.84 .31" radius=".065"
-                material="color: #f8f2e8"></a-sphere>
-      <a-sphere class="monkey-head-part" position="-.13 1.84 .365" radius=".032"
-                material="color: #253641"></a-sphere>
-      <a-sphere class="monkey-head-part" position=".13 1.84 .365" radius=".032"
-                material="color: #253641"></a-sphere>
-      <a-sphere class="fur monkey-head-part" position="-.38 1.82 0" radius=".15"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="fur monkey-head-part" position=".38 1.82 0" radius=".15"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="monkey-head-part" position="-.38 1.82 .08" radius=".075"
-                material="color: #e7aa7a"></a-sphere>
-      <a-sphere class="monkey-head-part" position=".38 1.82 .08" radius=".075"
-                material="color: #e7aa7a"></a-sphere>
-      <a-sphere class="fur monkey-head-part" position="-.1 2.12 -.02" radius=".12"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="fur monkey-head-part" position=".02 2.17 -.02" radius=".13"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="fur monkey-head-part" position=".13 2.11 -.02" radius=".1"
-                material="color: #c47845"></a-sphere>
-      <a-torus position="0 1.43 0" radius=".27" radius-tubular=".065"
-               material="color: #e5b548; roughness: .7"></a-torus>
-      <a-box position=".23 1.32 .13" width=".14" height=".3" depth=".08"
-             rotation="0 0 -12"
-             material="color: #e5b548; roughness: .7"></a-box>
-      <a-box class="monkey-backpack" position="0 1.03 -.32"
-             width=".48" height=".48" depth=".2"
-             material="color: #34566d; roughness: .9"></a-box>
-      <a-cylinder class="fur left-arm" position="-.38 1.15 .05"
-                  radius=".12" height="1"
-                  material="color: #c47845; roughness: .88"></a-cylinder>
-      <a-cylinder class="fur right-arm" position=".38 1.15 .05"
-                  radius=".12" height="1"
-                  material="color: #c47845; roughness: .88"></a-cylinder>
-      <a-sphere class="fur left-hand" position="-.62 .68 .12" radius=".13"
-                material="color: #c47845; roughness: .88"></a-sphere>
-      <a-sphere class="fur right-hand" position=".62 .68 .12" radius=".13"
-                material="color: #c47845; roughness: .88"></a-sphere>
-      <a-cylinder class="fur left-leg" position="-.18 .38 .02"
-                  radius=".14" height=".42" rotation="0 0 -8"
-                  material="color: #c47845; roughness: .88"></a-cylinder>
-      <a-cylinder class="fur right-leg" position=".18 .38 .02"
-                  radius=".14" height=".42" rotation="0 0 8"
-                  material="color: #c47845; roughness: .88"></a-cylinder>
-      <a-sphere position="-.19 .16 .11" radius=".17" scale="1.2 .55 1.5"
-                material="color: #513b32"></a-sphere>
-      <a-sphere position=".19 .16 .11" radius=".17" scale="1.2 .55 1.5"
-                material="color: #513b32"></a-sphere>
-      <a-sphere class="fur" position="-.42 .82 -.38" radius=".12"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="fur" position="-.61 .83 -.5" radius=".12"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="fur" position="-.7 .97 -.55" radius=".12"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="fur" position="-.61 1.1 -.55" radius=".12"
-                material="color: #c47845"></a-sphere>
-      <a-sphere class="player-glow" position="0 1.15 -.08"
-                radius=".72" scale="1.15 1.3 .18" visible="false"
-                material="color: #c47845; emissive: #c47845; opacity: .38;
-                          transparent: true; wireframe: true; side: double">
-      </a-sphere>
-    </a-entity>
-  </template>
-
   <script>
     const scene = document.querySelector("a-scene");
     const rig = document.querySelector("#rig");
     const camera = document.querySelector("#camera");
-    const playerCharacter =
-      document.querySelector("#monkeyAvatarTemplate").content.firstElementChild.cloneNode(true);
-    playerCharacter.id = "playerCharacter";
+    const defaultHandPositions = [
+      { x: -1.22, y: 1.45, z: 0 },
+      { x: 1.22, y: 1.45, z: 0 }
+    ];
+    const playerCharacter = createAvatar("playerCharacter");
     rig.appendChild(playerCharacter);
-    const playerGlow = playerCharacter.querySelector(".player-glow");
+    const playerGlow = playerCharacter.avatarState.glow;
     const creature = document.querySelector("#creature");
     const computerPanel = document.querySelector("#computerPanel");
     const modPanel = document.querySelector("#modPanel");
@@ -535,10 +458,6 @@
       document.querySelector("#rightMarker")
     ];
     const previousHands = [new THREE.Vector3(), new THREE.Vector3()];
-    const defaultHandPositions = [
-      { x: -.62, y: .68, z: .12 },
-      { x: .62, y: .68, z: .12 }
-    ];
     const previousRigPosition = rig.object3D.position.clone();
     const velocity = new THREE.Vector3();
     const mods = { speed: 1, jump: 1, gravity: 1, glow: false, trail: false };
@@ -621,25 +540,85 @@
     window.addEventListener("keyup", (event) => keys.delete(event.code));
     window.addEventListener("blur", () => keys.clear());
 
+    function createAvatar(id) {
+      const avatar = document.createElement("a-entity");
+      avatar.id = id;
+      avatar.classList.add("player-avatar");
+      avatar.avatarState = {
+        handPositions: defaultHandPositions,
+        color: "#c47845"
+      };
+
+      const glow = document.createElement("a-sphere");
+      glow.classList.add("player-glow");
+      glow.setAttribute("position", "0 1.1 0");
+      glow.setAttribute("radius", ".85");
+      glow.setAttribute("visible", "false");
+      glow.setAttribute("material",
+        "color: #c47845; emissive: #c47845; opacity: .38; transparent: true; wireframe: true; side: double");
+      avatar.avatarState.glow = glow;
+      avatar.appendChild(glow);
+
+      avatar.addEventListener("model-loaded", (event) => {
+        const model = event.detail.model;
+        model.rotation.x = -Math.PI / 2;
+        model.scale.set(.24, .28, .65);
+        model.position.y = .52;
+        avatar.avatarState.modelRoot = model;
+        avatar.avatarState.bones = {
+          left: {
+            upper: model.getObjectByName("L_UpArm"),
+            lower: model.getObjectByName("L_LowArm"),
+            wrist: model.getObjectByName("L_wrist")
+          },
+          right: {
+            upper: model.getObjectByName("R_UpArm"),
+            lower: model.getObjectByName("R_LowArm"),
+            wrist: model.getObjectByName("R_Wrist")
+          }
+        };
+        model.traverse((object) => {
+          if (!object.isMesh) return;
+          const cloneMaterial = (material) => material.clone();
+          object.material = Array.isArray(object.material)
+            ? object.material.map(cloneMaterial)
+            : cloneMaterial(object.material);
+        });
+        applyAvatarColor(avatar, avatar.avatarState.color);
+        if (avatar === playerCharacter) updateLocalAvatarView();
+        updateAvatarArms(avatar, avatar.avatarState.handPositions);
+      }, { once: true });
+      avatar.addEventListener("model-error", () => {
+        setRoomStatus("The player model could not be loaded.");
+      }, { once: true });
+      avatar.setAttribute("gltf-model", "#monkeyModel");
+      return avatar;
+    }
+
     function setRoomStatus(text) {
       roomStatus.textContent = text;
     }
 
     function updateLocalAvatarView() {
       const immersive = scene.is("vr-mode");
-      playerCharacter.querySelectorAll(".monkey-head-part").forEach((part) => {
-        part.setAttribute("visible", !immersive);
-      });
+      const head = playerCharacter.avatarState.modelRoot?.getObjectByName("head");
+      if (head) head.visible = !immersive;
       if (immersive) camera.object3D.position.set(0, 0, 0);
     }
 
     function applyAvatarColor(avatar, color) {
-      avatar.querySelectorAll(".fur").forEach((part) => {
-        part.setAttribute("material", "color", color);
+      avatar.avatarState.color = color;
+      avatar.avatarState.modelRoot?.traverse((object) => {
+        if (!object.isMesh) return;
+        const materials = Array.isArray(object.material)
+          ? object.material
+          : [object.material];
+        materials.forEach((material) => {
+          if (material.name === "fur") material.color.set(color);
+        });
       });
-      const glow = avatar.querySelector(".player-glow");
-      glow.setAttribute("material", "color", color);
-      glow.setAttribute("material", "emissive", color);
+      avatar.avatarState.glow.setAttribute("material", "color", color);
+      avatar.avatarState.glow.setAttribute("material", "emissive", color);
     }
 
     function setCharacterColor(color) {
@@ -876,28 +855,71 @@
     }
 
     function updateAvatarArms(avatar, handPositions) {
+      avatar.avatarState.handPositions = handPositions;
+      const arms = avatar.avatarState.bones;
+      if (!arms) return;
+
+      avatar.object3D.updateMatrixWorld(true);
       handPositions.forEach((position, index) => {
-        const side = index === 0 ? -1 : 1;
-        const shoulder = new THREE.Vector3(side * .37, 1.28, .04);
-        const hand = new THREE.Vector3(position.x, position.y, position.z);
-        const arm = avatar.querySelector(index === 0 ? ".left-arm" : ".right-arm");
-        const handMesh = avatar.querySelector(index === 0 ? ".left-hand" : ".right-hand");
-        const direction = hand.clone().sub(shoulder);
-        const length = Math.max(.2, direction.length());
-        arm.object3D.position.copy(shoulder).add(hand).multiplyScalar(.5);
-        arm.object3D.scale.set(1, length, 1);
-        arm.object3D.quaternion.setFromUnitVectors(
-          new THREE.Vector3(0, 1, 0), direction.normalize()
+        const arm = index === 0 ? arms.left : arms.right;
+        if (!arm.upper || !arm.lower || !arm.wrist) return;
+
+        const target = avatar.object3D.localToWorld(
+          new THREE.Vector3(position.x, position.y, position.z)
         );
-        handMesh.object3D.position.copy(hand);
+        const shoulder = arm.upper.getWorldPosition(new THREE.Vector3());
+        const elbow = arm.lower.getWorldPosition(new THREE.Vector3());
+        const wrist = arm.wrist.getWorldPosition(new THREE.Vector3());
+        const upperLength = shoulder.distanceTo(elbow);
+        const lowerLength = elbow.distanceTo(wrist);
+        const targetDirection = target.sub(shoulder);
+        const distance = THREE.MathUtils.clamp(
+          targetDirection.length(),
+          Math.abs(upperLength - lowerLength) + .001,
+          upperLength + lowerLength - .001
+        );
+        if (!Number.isFinite(distance) || distance <= .001) return;
+        targetDirection.normalize();
+        const reachableHand = shoulder.clone().addScaledVector(targetDirection, distance);
+        const along = (upperLength ** 2 - lowerLength ** 2 + distance ** 2) /
+          (2 * distance);
+        const bend = Math.sqrt(Math.max(0, upperLength ** 2 - along ** 2));
+        const pole = elbow.clone().sub(shoulder)
+          .addScaledVector(targetDirection, -elbow.clone().sub(shoulder).dot(targetDirection));
+        if (pole.lengthSq() < .001) {
+          pole.set(0, -1, 0).addScaledVector(
+            targetDirection, -new THREE.Vector3(0, -1, 0).dot(targetDirection)
+          );
+          if (pole.lengthSq() < .001) pole.set(0, 0, 1);
+        }
+        pole.normalize();
+        const targetElbow = shoulder.clone()
+          .addScaledVector(targetDirection, along)
+          .addScaledVector(pole, bend);
+
+        function rotateBoneToward(bone, child, destination) {
+          const origin = bone.getWorldPosition(new THREE.Vector3());
+          const currentChild = child.getWorldPosition(new THREE.Vector3());
+          const currentDirection = currentChild.sub(origin).normalize();
+          const desiredDirection = destination.clone().sub(origin).normalize();
+          const change = new THREE.Quaternion().setFromUnitVectors(
+            currentDirection, desiredDirection
+          );
+          const desiredWorld = change.multiply(bone.getWorldQuaternion(new THREE.Quaternion()));
+          const parentWorld = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+          bone.quaternion.copy(parentWorld.invert().multiply(desiredWorld));
+          avatar.object3D.updateMatrixWorld(true);
+        }
+
+        rotateBoneToward(arm.upper, arm.lower, targetElbow);
+        rotateBoneToward(arm.lower, arm.wrist, reachableHand);
       });
     }
 
     function addRemotePlayer(player) {
       if (!player || player.id === socket?.id || remotePlayers.has(player.id)) return;
-      const avatar =
-        document.querySelector("#monkeyAvatarTemplate").content.firstElementChild.cloneNode(true);
-      const glow = avatar.querySelector(".player-glow");
+      const avatar = createAvatar(`remote-${player.id}`);
+      const glow = avatar.avatarState.glow;
       scene.appendChild(avatar);
       remotePlayers.set(player.id, { entity: avatar, glow, lastTrailAt: 0 });
       updateRemotePlayer(player);

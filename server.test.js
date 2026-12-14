@@ -98,18 +98,30 @@ test("public clients share a room while private codes isolate and reunite player
   assert.equal((await privatePeerArrived).player.id, privateTwoJoined.id);
 });
 
-test("the server serves the game with its procedural monkey avatar", async () => {
+test("the server serves the game with its rigged, attributed monkey avatar", async () => {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const page = await fetch(origin);
-  const oldAsset = await fetch(`${origin}/assets/gorilla.png`);
+  const model = await fetch(`${origin}/assets/fangame-playermodel.glb`);
   const missing = await fetch(`${origin}/server.js`);
 
   assert.equal(page.status, 200);
   assert.match(page.headers.get("content-type"), /text\/html/);
   const html = await page.text();
   assert.match(html, /GillaOS/);
-  assert.match(html, /monkeyAvatarTemplate/);
-  assert.equal(oldAsset.status, 404);
+  assert.match(html, /gltf-model/);
+  assert.match(html, /groundednewb/);
+  assert.equal(model.status, 200);
+  assert.match(model.headers.get("content-type"), /model\/gltf-binary/);
+  const modelBytes = new Uint8Array(await model.arrayBuffer());
+  assert.deepEqual([...modelBytes.slice(0, 4)], [0x67, 0x6c, 0x54, 0x46]);
+  const jsonLength = new DataView(modelBytes.buffer).getUint32(12, true);
+  const gltf = JSON.parse(new TextDecoder().decode(modelBytes.slice(20, 20 + jsonLength)));
+  const boneNames = new Set(gltf.skins.flatMap((skin) =>
+    skin.joints.map((joint) => gltf.nodes[joint].name)
+  ));
+  assert.ok(boneNames.has("L_UpArm"));
+  assert.ok(boneNames.has("R_UpArm"));
+  assert.ok(gltf.images.every((image) => Number.isInteger(image.bufferView)));
   assert.equal(missing.status, 404);
 });
 

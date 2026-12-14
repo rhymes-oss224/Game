@@ -1,0 +1,7 @@
+Fangame Playermodel
+Creator: groundednewb
+Source: https://sketchfab.com/3d-models/fangame-playermodel-b6e8ee577ce74b979dbd3ed4e42871f6
+License: Creative Commons Attribution (CC BY 4.0)
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+The model was converted from the creator-provided FBX to GLB for browser use.

@@ -15,11 +15,14 @@ letters-and-numbers code in the computer to meet in a private room. Codes are
 case-insensitive and can be up to 24 characters. Private rooms are not listed;
 anyone who knows the code can join.
 
-The game uses an original, procedural 3D monkey avatar. Use the computer's RGB
-values or enter a six-digit hex colour (for example, `#C47845`) to recolour its
-fur. Your colour is saved in this browser and shown to other players in your
-room. Tracked hand/controller poses are shared so other players can see your
-arms move. In a private room, press **M** or use the
+The game uses the rigged *Fangame Playermodel* by **groundednewb**, sourced
+from [Sketchfab](https://sketchfab.com/3d-models/fangame-playermodel-b6e8ee577ce74b979dbd3ed4e42871f6)
+under [Creative Commons Attribution (CC BY)](https://creativecommons.org/licenses/by/4.0/).
+The game credits the creator in its HUD. Use the computer's RGB values or enter
+a six-digit hex colour (for example, `#C47845`) to recolour the model's fur.
+Your colour is saved in this browser and shown to other players in your room.
+Tracked hand/controller poses drive the model's arm rig and are shared so
+friends can see your arms move. In a private room, press **M** or use the
 **Private Mods** button to adjust movement speed, jump height, gravity, glow,
 trail, and colour. Mod settings are disabled in the public room; glow and trail
 are visible to your private-room friends.
