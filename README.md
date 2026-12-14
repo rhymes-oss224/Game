@@ -24,9 +24,11 @@ arms move. In a private room, press **M** or use the
 trail, and colour. Mod settings are disabled in the public room; glow and trail
 are visible to your private-room friends.
 
-On a VR headset, enter VR mode and push tracked hands or controllers against
-the floor or walls to move. On phones without hand tracking, swipe the game
-screen to push; keyboard players can use WASD or the arrow keys.
+On a VR headset, enter VR mode and place a tracked hand or controller against
+the floor or a wall, then push it away to move the player in the opposite
+direction. The local monkey body stays under the headset view; its head is
+hidden in first person so it cannot block your vision. Keyboard players can
+use WASD or the arrow keys.
 
 ## Deploy
 
