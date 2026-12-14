@@ -153,8 +153,8 @@
     GLIMMER BELOW<br>
     Relics: <span id="count">0</span> / 5<br>
     WASD / arrows to move · Space to jump<br>
+    Touch: swipe to push · VR: push off the floor/walls<br>
     Use the computer to change servers or colour<br>
-    VR: swing and push your hands off surfaces
   </div>
   <div id="message">
     <div id="messageText"></div>
@@ -247,6 +247,7 @@
   </div>
 
   <a-scene background="color: #09121c"
+           webxr="optionalFeatures: hand-tracking"
            renderer="colorManagement: true; antialias: true">
 
     <a-assets>
@@ -254,7 +255,9 @@
       <img id="gorillaColorMask" src="assets/gorilla-color-mask.png">
     </a-assets>
 
-    <a-entity light="type: ambient; intensity: .35; color: #9bb8cc"></a-entity>
+    <a-entity light="type: ambient; intensity: .7; color: #d3c5ad"></a-entity>
+    <a-entity light="type: point; intensity: 2.8; distance: 18; color: #ffd2a0"
+              position="0 4.4 2"></a-entity>
     <a-entity light="type: point; intensity: 1.1; distance: 13; color: #7ee7d0"
               position="0 3 -5"></a-entity>
     <a-entity light="type: point; intensity: .8; distance: 10; color: #aecbff"
@@ -343,9 +346,19 @@
              position="-2 1.45 -1.355" width="1.38" height=".82"
              material="color: #071018; emissive: #071018">
     </a-plane>
-    <a-text value="SERVER TERMINAL&#10;CLICK TO JOIN"
-            position="-2 1.53 -1.34" align="center" color="#8effdb"
-            width="2.6" shader="msdf"></a-text>
+    <a-text value="GillaOS" position="-2 1.76 -1.34" align="center"
+            color="#f0f4ee" width="2.4" shader="msdf"></a-text>
+    <a-text value="CODE&#10;&gt; COLOR&#10;SETTINGS"
+            position="-2.48 1.54 -1.34" align="left" color="#a4aaa5"
+            width="1.2" shader="msdf"></a-text>
+    <a-text value="COLOR" position="-1.72 1.65 -1.34" align="left"
+            color="#e3e7e1" width="1.5" shader="msdf"></a-text>
+    <a-text value="R: 7" position="-1.72 1.48 -1.34" align="left"
+            color="#ff584c" width="1.3" shader="msdf"></a-text>
+    <a-text value="G: 3" position="-1.72 1.32 -1.34" align="left"
+            color="#42f070" width="1.3" shader="msdf"></a-text>
+    <a-text value="B: 9" position="-1.72 1.16 -1.34" align="left"
+            color="#668dff" width="1.3" shader="msdf"></a-text>
     <a-cylinder position="-2 .98 -1.43" radius=".07" height=".25"
                 material="color: #4a5558"></a-cylinder>
     <a-box position="-2 .91 -1.4" width=".48" height=".06" depth=".3"
@@ -363,25 +376,25 @@
     <a-entity id="rig" position="0 0 2">
       <a-image id="playerCharacter"
                src="#gorillaCharacter"
-               width="1.1"
-               height=".86"
-               position="0 1.05 -.65"
+               width="1.7"
+               height="1.34"
+               position="0 1.05 0"
                transparent="true"
                alpha-test=".05">
       </a-image>
       <a-image id="playerColorLayer"
                src="#gorillaColorMask"
-               width="1.1"
-               height=".86"
-               position="0 1.05 -.645"
+               width="1.7"
+               height="1.34"
+               position="0 1.05 .005"
                transparent="true">
       </a-image>
-      <a-sphere id="playerGlow" position="0 1.15 -.72"
-                radius=".62" scale="1.15 1.3 .18" visible="false"
+      <a-sphere id="playerGlow" position="0 1.15 -.08"
+                radius=".72" scale="1.15 1.3 .18" visible="false"
                 material="color: #20a737; emissive: #20a737; opacity: .38;
                           transparent: true; wireframe: true; side: double">
       </a-sphere>
-      <a-camera id="camera" position="0 1.55 0"
+      <a-camera id="camera" position="0 2.1 3.6" rotation="-8 0 0"
                 wasd-controls="enabled: false"
                 look-controls="pointerLockEnabled: true">
         <a-entity cursor="rayOrigin: mouse; fuse: false"
@@ -396,6 +409,12 @@
       </a-entity>
       <a-entity id="rightHand"
                 hand-controls="hand: right; handModelStyle: toon; color: #c7f2e4">
+      </a-entity>
+      <a-entity id="leftTrackedHand"
+                hand-tracking-controls="hand: left; modelStyle: mesh; modelColor: #c7f2e4">
+      </a-entity>
+      <a-entity id="rightTrackedHand"
+                hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #c7f2e4">
       </a-entity>
     </a-entity>
 
@@ -440,6 +459,10 @@
       document.querySelector("#leftHand"),
       document.querySelector("#rightHand")
     ];
+    const trackedHands = [
+      document.querySelector("#leftTrackedHand"),
+      document.querySelector("#rightTrackedHand")
+    ];
     const colorChannels = [
       document.querySelector("#redChannel"),
       document.querySelector("#greenChannel"),
@@ -453,6 +476,7 @@
     const velocity = new THREE.Vector3();
     const mods = { speed: 1, jump: 1, gravity: 1, glow: false, trail: false };
     let initialized = [false, false];
+    const activeHandSources = [null, null];
     let collected = 0;
     let ended = false;
     const keys = new Set();
@@ -463,6 +487,47 @@
     let joinedRoom = false;
     let lastNetworkUpdate = 0;
     let lastLocalTrailAt = 0;
+    let touchPointerId = null;
+    let touchLastPosition = null;
+
+    function bindTouchMovement() {
+      const canvas = scene.canvas;
+      if (!canvas) return;
+      canvas.style.touchAction = "none";
+      canvas.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "touch" ||
+            computerPanel.classList.contains("open") ||
+            modPanel.classList.contains("open")) return;
+        touchPointerId = event.pointerId;
+        touchLastPosition = { x: event.clientX, y: event.clientY };
+        canvas.setPointerCapture(event.pointerId);
+      });
+      canvas.addEventListener("pointermove", (event) => {
+        if (event.pointerId !== touchPointerId || !touchLastPosition) return;
+        const dx = event.clientX - touchLastPosition.x;
+        const dy = event.clientY - touchLastPosition.y;
+        touchLastPosition = { x: event.clientX, y: event.clientY };
+
+        const yaw = camera.object3D.rotation.y;
+        const localX = dx * .0045;
+        const localZ = dy * .0045;
+        const handDeltaX = localX * Math.cos(yaw) + localZ * Math.sin(yaw);
+        const handDeltaZ = -localX * Math.sin(yaw) + localZ * Math.cos(yaw);
+        velocity.x -= handDeltaX * 4.5 * mods.speed;
+        velocity.z -= handDeltaZ * 4.5 * mods.speed;
+        if (dy > 30 && rig.object3D.position.y <= .05) {
+          velocity.y = Math.max(velocity.y, Math.min(3.2, (dy - 30) * .035));
+        }
+        event.preventDefault();
+      });
+      const endTouch = (event) => {
+        if (event.pointerId !== touchPointerId) return;
+        touchPointerId = null;
+        touchLastPosition = null;
+      };
+      canvas.addEventListener("pointerup", endTouch);
+      canvas.addEventListener("pointercancel", endTouch);
+    }
 
     window.addEventListener("keydown", (event) => {
       if (event.code === "Escape") {
@@ -720,18 +785,18 @@
       const colorLayer = document.createElement("a-image");
       const glow = document.createElement("a-sphere");
       image.setAttribute("src", "#gorillaCharacter");
-      image.setAttribute("width", "1.1");
-      image.setAttribute("height", ".86");
-      image.setAttribute("position", "0 1.05 -.65");
+      image.setAttribute("width", "1.7");
+      image.setAttribute("height", "1.34");
+      image.setAttribute("position", "0 1.05 0");
       image.setAttribute("transparent", "true");
       image.setAttribute("alpha-test", ".05");
       colorLayer.setAttribute("src", "#gorillaColorMask");
-      colorLayer.setAttribute("width", "1.1");
-      colorLayer.setAttribute("height", ".86");
-      colorLayer.setAttribute("position", "0 1.05 -.645");
+      colorLayer.setAttribute("width", "1.7");
+      colorLayer.setAttribute("height", "1.34");
+      colorLayer.setAttribute("position", "0 1.05 .005");
       colorLayer.setAttribute("transparent", "true");
-      glow.setAttribute("position", "0 1.15 -.72");
-      glow.setAttribute("radius", ".62");
+      glow.setAttribute("position", "0 1.15 -.08");
+      glow.setAttribute("radius", ".72");
       glow.setAttribute("scale", "1.15 1.3 .18");
       glow.setAttribute("visible", "false");
       glow.setAttribute("material",
@@ -841,7 +906,8 @@
     }
 
     function touchesFacility(p) {
-      if (p.y < .17) return true;
+      if (p.y < .28 || p.x < -8.65 || p.x > 8.65 ||
+          p.z < -23.65 || p.z > 6.65) return true;
       // Approximate solid surfaces for the trunks/partitions and crates.
       const blocks = [
         [-4, 1.5, -4, 2.7, 1.9, .55],
@@ -856,8 +922,9 @@
         [-6, .55, -11, 1.3, 1.3, 1.3]
       ];
       return blocks.some(([x,y,z,w,h,d]) =>
-        Math.abs(p.x-x) < w/2 && Math.abs(p.y-y) < h/2 &&
-        Math.abs(p.z-z) < d/2
+        Math.abs(p.x-x) < w/2 + .2 &&
+        Math.abs(p.y-y) < h/2 + .2 &&
+        Math.abs(p.z-z) < d/2 + .2
       );
     }
 
@@ -889,6 +956,12 @@
     function tick(time, dt) {
       if (ended || !dt || dt > 100) return;
       const step = Math.min(dt / 1000, .05);
+      const yaw = camera.object3D.rotation.y;
+      camera.object3D.position.set(
+        Math.sin(yaw) * 3.6,
+        2.1,
+        Math.cos(yaw) * 3.6
+      );
 
       // Desktop: move the rig from the camera heading, rather than sliding
       // the camera away from it. This keeps hand and head tracking aligned.
@@ -897,7 +970,6 @@
       const strafe = (keys.has("KeyD") || keys.has("ArrowRight") ? 1 : 0) -
                      (keys.has("KeyA") || keys.has("ArrowLeft") ? 1 : 0);
       if (forward || strafe) {
-        const yaw = camera.object3D.rotation.y;
         const move = new THREE.Vector3(
           strafe * Math.cos(yaw) - forward * Math.sin(yaw),
           0,
@@ -915,9 +987,15 @@
       playerColorLayer.object3D.position.y = characterY;
 
       // VR hand-push approximation: planted hands push the rig opposite
-      // their movement. Swinging both hands produces Gorilla-style locomotion.
-      hands.forEach((hand, i) => {
-        if (hand.object3D.visible) {
+      // their movement. Use tracked hands when available, otherwise controllers.
+      hands.forEach((controller, i) => {
+        const tracked = trackedHands[i];
+        const hand = tracked.object3D.visible
+          ? tracked
+          : controller.object3D.visible ? controller : null;
+        const source = hand === tracked ? "tracked" :
+          hand === controller ? "controller" : "camera";
+        if (hand) {
           hand.object3D.getWorldPosition(markers[i].object3D.position);
         } else {
           const side = i === 0 ? -.32 : .32;
@@ -928,18 +1006,19 @@
         }
 
         const p = markers[i].object3D.position.clone();
-        if (!initialized[i]) {
+        if (!initialized[i] || activeHandSources[i] !== source) {
           previousHands[i].copy(p);
           initialized[i] = true;
+          activeHandSources[i] = source;
           return;
         }
         if (touchesFacility(p)) {
           const handMovement = p.clone().sub(previousHands[i]);
           velocity.addScaledVector(
-            handMovement, -Math.min(2.4, 1.5 / step) * mods.speed
+            handMovement, -Math.min(6, 4 / step) * mods.speed
           );
           if (handMovement.length() > .012 && p.y > .8) {
-            velocity.y += Math.max(0, -handMovement.y) * 2.8;
+            velocity.y += Math.max(0, -handMovement.y) * 9;
           }
         }
         previousHands[i].copy(p);
@@ -982,7 +1061,8 @@
 
       const player = new THREE.Vector3();
       const monster = new THREE.Vector3();
-      camera.object3D.getWorldPosition(player);
+      rig.object3D.getWorldPosition(player);
+      player.y += 1;
       creature.object3D.getWorldPosition(monster);
 
       // The creature follows at a slow pace and never shows injury or gore.
@@ -1013,6 +1093,7 @@
 
     scene.addEventListener("loaded", () => {
       scene.addEventListener("tick", tick);
+      bindTouchMovement();
       connectToGameServer();
     });
   </script>

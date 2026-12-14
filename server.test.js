@@ -107,7 +107,7 @@ test("the server serves the game and its character asset", async () => {
 
   assert.equal(page.status, 200);
   assert.match(page.headers.get("content-type"), /text\/html/);
-  assert.match(await page.text(), /SERVER TERMINAL/);
+  assert.match(await page.text(), /GillaOS/);
   assert.equal(asset.status, 200);
   assert.match(asset.headers.get("content-type"), /image\/png/);
   assert.equal(mask.status, 200);
