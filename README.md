@@ -15,9 +15,11 @@ letters-and-numbers code in the computer to meet in a private room. Codes are
 case-insensitive and can be up to 24 characters. Private rooms are not listed;
 anyone who knows the code can join.
 
-Use the computer's RGB values or enter a six-digit hex colour (for example,
-`#20A737`) to recolour your gorilla. Your colour is saved in this browser and
-shown to other players in your room. In a private room, press **M** or use the
+The game uses an original, procedural 3D monkey avatar. Use the computer's RGB
+values or enter a six-digit hex colour (for example, `#C47845`) to recolour its
+fur. Your colour is saved in this browser and shown to other players in your
+room. Tracked hand/controller poses are shared so other players can see your
+arms move. In a private room, press **M** or use the
 **Private Mods** button to adjust movement speed, jump height, gravity, glow,
 trail, and colour. Mod settings are disabled in the public room; glow and trail
 are visible to your private-room friends.

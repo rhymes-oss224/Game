@@ -74,7 +74,7 @@ test("public clients share a room while private codes isolate and reunite player
     type: "state",
     position: { x: 0, y: 0, z: 2 },
     yaw: 0,
-    color: "#20a737",
+    color: "#c47845",
     glow: true,
     trail: true
   }));
@@ -98,20 +98,18 @@ test("public clients share a room while private codes isolate and reunite player
   assert.equal((await privatePeerArrived).player.id, privateTwoJoined.id);
 });
 
-test("the server serves the game and its character asset", async () => {
+test("the server serves the game with its procedural monkey avatar", async () => {
   const origin = `http://127.0.0.1:${server.address().port}`;
   const page = await fetch(origin);
-  const asset = await fetch(`${origin}/assets/gorilla.png`);
-  const mask = await fetch(`${origin}/assets/gorilla-color-mask.png`);
+  const oldAsset = await fetch(`${origin}/assets/gorilla.png`);
   const missing = await fetch(`${origin}/server.js`);
 
   assert.equal(page.status, 200);
   assert.match(page.headers.get("content-type"), /text\/html/);
-  assert.match(await page.text(), /GillaOS/);
-  assert.equal(asset.status, 200);
-  assert.match(asset.headers.get("content-type"), /image\/png/);
-  assert.equal(mask.status, 200);
-  assert.match(mask.headers.get("content-type"), /image\/png/);
+  const html = await page.text();
+  assert.match(html, /GillaOS/);
+  assert.match(html, /monkeyAvatarTemplate/);
+  assert.equal(oldAsset.status, 404);
   assert.equal(missing.status, 404);
 });
 
@@ -129,11 +127,19 @@ test("room state shares sanitized positions and colour only with room members", 
     position: { x: 100, y: -3, z: 2 },
     yaw: 0,
     color: "#abcdef",
+    hands: [
+      { x: -9, y: 1, z: .2 },
+      { x: .6, y: .7, z: -.1 }
+    ],
     glow: true,
     trail: true
   }));
   const state = (await update).player;
   assert.deepEqual(state.position, { x: 8.65, y: 0, z: 2 });
+  assert.deepEqual(state.hands, [
+    { x: -2.5, y: 1, z: .2 },
+    { x: .6, y: .7, z: -.1 }
+  ]);
   assert.equal(state.color, "#abcdef");
   assert.equal(state.glow, true);
   assert.equal(state.trail, true);

@@ -8,6 +8,14 @@ const ROOT = __dirname;
 const MAX_PLAYERS_PER_ROOM = 32;
 const MAX_MESSAGE_BYTES = 2048;
 const COLOR_PATTERN = /^#[\da-f]{6}$/i;
+const DEFAULT_HANDS = [
+  { x: -0.62, y: 0.68, z: 0.12 },
+  { x: 0.62, y: 0.68, z: 0.12 }
+];
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
 
 function send(socket, message) {
   if (socket.readyState === WebSocket.OPEN) {
@@ -21,9 +29,7 @@ function createGameServer() {
     const pathname = new URL(request.url, "http://localhost").pathname;
     const files = {
       "/": ["index.html", "text/html; charset=utf-8"],
-      "/index.html": ["index.html", "text/html; charset=utf-8"],
-      "/assets/gorilla.png": ["assets/gorilla.png", "image/png"],
-      "/assets/gorilla-color-mask.png": ["assets/gorilla-color-mask.png", "image/png"]
+      "/index.html": ["index.html", "text/html; charset=utf-8"]
     };
     const entry = files[pathname];
     if (request.method !== "GET" || !entry) {
@@ -103,6 +109,7 @@ function createGameServer() {
       position: { x: 0, y: 0, z: 2 },
       yaw: 0,
       color: client.color,
+      hands: DEFAULT_HANDS,
       glow: false,
       trail: false
     };
@@ -123,8 +130,19 @@ function createGameServer() {
       return;
     }
 
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
     const privateRoom = client.roomKey.startsWith("private:");
+    const hands = Array.isArray(message.hands) && message.hands.length === 2
+      ? message.hands.map((hand, index) => {
+        if (!hand || !["x", "y", "z"].every((key) => Number.isFinite(hand[key]))) {
+          return DEFAULT_HANDS[index];
+        }
+        return {
+          x: clamp(hand.x, -2.5, 2.5),
+          y: clamp(hand.y, -1, 3),
+          z: clamp(hand.z, -2.5, 2.5)
+        };
+      })
+      : DEFAULT_HANDS;
     client.player = {
       id: client.id,
       position: {
@@ -134,6 +152,7 @@ function createGameServer() {
       },
       yaw: clamp(yaw, -Math.PI * 2, Math.PI * 2),
       color: color.toLowerCase(),
+      hands,
       glow: privateRoom && message.glow === true,
       trail: privateRoom && message.trail === true
     };
@@ -144,7 +163,7 @@ function createGameServer() {
   webSockets.on("connection", (client) => {
     client.id = randomUUID();
     client.roomKey = null;
-    client.color = "#20a737";
+    client.color = "#c47845";
     client.lastUpdate = 0;
     client.on("message", (raw, isBinary) => {
       if (isBinary) {
