@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Glimmer Below</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    #hud {
+      position: fixed; z-index: 5; top: 12px; left: 12px;
+      max-width: 320px; padding: 11px 14px; border-radius: 8px;
+      background: #071018dd; color: #eafff5;
+      font: 15px/1.5 system-ui, sans-serif; pointer-events: none;
+    }
+    #message {
+      position: fixed; z-index: 6; inset: 0; display: none;
+      align-items: center; justify-content: center; text-align: center;
+      background: #02060bdc; color: #effff7;
+      font: 20px/1.6 system-ui, sans-serif;
+    }
+    #message button {
+      margin-top: 14px; padding: 10px 18px; font-size: 16px;
+      border: 0; border-radius: 6px; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    GLIMMER BELOW<br>
+    Relics: <span id="count">0</span> / 5<br>
+    Explore quietly. Avoid the shadow.
+  </div>
+  <div id="message">
+    <div id="messageText"></div>
+  </div>
+
+  <a-scene background="color: #09121c"
+           renderer="colorManagement: true; antialias: true">
+
+    <a-entity light="type: ambient; intensity: .35; color: #9bb8cc"></a-entity>
+    <a-entity light="type: point; intensity: 1.1; distance: 13; color: #7ee7d0"
+              position="0 3 -5"></a-entity>
+    <a-entity light="type: point; intensity: .8; distance: 10; color: #aecbff"
+              position="-6 2 -10"></a-entity>
+
+    <!-- Facility floor, ceiling and walls -->
+    <a-box position="0 -.2 -8" width="18" height=".4" depth="30"
+           material="color: #26333a; roughness: .95"></a-box>
+    <a-box position="0 5.2 -8" width="18" height=".3" depth="30"
+           material="color: #111b22"></a-box>
+    <a-box position="-9 2.5 -8" width=".4" height="5" depth="30"
+           material="color: #1b282f"></a-box>
+    <a-box position="9 2.5 -8" width=".4" height="5" depth="30"
+           material="color: #1b282f"></a-box>
+
+    <!-- Interior partitions make corridors to explore -->
+    <a-box position="-4 1.5 -4" width="5" height="3" depth=".35"
+           material="color: #29383e"></a-box>
+    <a-box position="4 1.5 -8" width="5" height="3" depth=".35"
+           material="color: #29383e"></a-box>
+    <a-box position="-2 1.5 -13" width=".35" height="3" depth="6"
+           material="color: #29383e"></a-box>
+    <a-box position="5 1.5 -17" width=".35" height="3" depth="5"
+           material="color: #29383e"></a-box>
+
+    <!-- Colored emergency lights -->
+    <a-box position="-8.7 4.3 -4" width=".08" height=".08" depth="2"
+           material="color: #46d5c1; emissive: #16776b"></a-box>
+    <a-box position="8.7 4.3 -12" width=".08" height=".08" depth="2"
+           material="color: #88aaff; emissive: #334477"></a-box>
+    <a-box position="0 4.3 -22" width="3" height=".08" depth=".08"
+           material="color: #46d5c1; emissive: #16776b"></a-box>
+
+    <!-- Crates and old equipment -->
+    <a-box position="2 .65 -3" width="1.3" height="1.3" depth="1.3"
+           material="color: #47534e"></a-box>
+    <a-box position="-6 .55 -11" width="1.1" height="1.1" depth="1.1"
+           material="color: #46514d"></a-box>
+    <a-cylinder position="6 .45 -21" radius=".55" height=".9"
+                material="color: #39474a"></a-cylinder>
+
+    <!-- Player rig -->
+    <a-entity id="rig" position="0 0 2">
+      <a-camera id="camera" position="0 1.55 0"
+                wasd-controls="acceleration: 28"
+                look-controls="pointerLockEnabled: true">
+        <a-entity cursor="rayOrigin: mouse; fuse: false"
+                  raycaster="objects: .relic; far: 15"
+                  position="0 0 -1"
+                  geometry="primitive: ring; radiusInner: .008; radiusOuter: .014"
+                  material="color: #b9fff0; shader: flat"></a-entity>
+      </a-camera>
+
+      <a-entity id="leftHand"
+                hand-controls="hand: left; handModelStyle: toon; color: #c7f2e4">
+      </a-entity>
+      <a-entity id="rightHand"
+                hand-controls="hand: right; handModelStyle: toon; color: #c7f2e4">
+      </a-entity>
+    </a-entity>
+
+    <!-- Soft, non-graphic shadow creature -->
+    <a-entity id="creature" position="0 0 -24">
+      <a-sphere position="0 1.15 0" radius=".62"
+                material="color: #111b24; roughness: 1"></a-sphere>
+      <a-sphere position="0 2.05 0" radius=".43"
+                material="color: #101820; roughness: 1"></a-sphere>
+      <a-sphere position="-.16 2.1 -.36" radius=".055"
+                material="color: #b6ffe8; emissive: #74d9bb"></a-sphere>
+      <a-sphere position=".16 2.1 -.36" radius=".055"
+                material="color: #b6ffe8; emissive: #74d9bb"></a-sphere>
+      <a-cylinder position="-.38 .55 0" radius=".13" height=".9"
+                  rotation="0 0 16" material="color: #101820"></a-cylinder>
+      <a-cylinder position=".38 .55 0" radius=".13" height=".9"
+                  rotation="0 0 -16" material="color: #101820"></a-cylinder>
+    </a-entity>
+
+    <a-entity id="leftMarker" geometry="primitive: sphere; radius: .12"
+              material="color: #c7f2e4"></a-entity>
+    <a-entity id="rightMarker" geometry="primitive: sphere; radius: .12"
+              material="color: #c7f2e4"></a-entity>
+  </a-scene>
+
+  <script>
+    const scene = document.querySelector("a-scene");
+    const rig = document.querySelector("#rig");
+    const camera = document.querySelector("#camera");
+    const creature = document.querySelector("#creature");
+    const hands = [
+      document.querySelector("#leftHand"),
+      document.querySelector("#rightHand")
+    ];
+    const markers = [
+      document.querySelector("#leftMarker"),
+      document.querySelector("#rightMarker")
+    ];
+    const previousHands = [new THREE.Vector3(), new THREE.Vector3()];
+    const velocity = new THREE.Vector3();
+    let initialized = [false, false];
+    let collected = 0;
+    let ended = false;
+
+    const relicPositions = [
+      [-6, .8, -3], [6, 1, -6], [0, .8, -10], [-6, .9, -17], [6, 1, -23]
+    ];
+
+    for (const [x, y, z] of relicPositions) {
+      const relic = document.createElement("a-entity");
+      relic.classList.add("relic");
+      relic.setAttribute("position", `${x} ${y} ${z}`);
+      relic.innerHTML = `
+        <a-octahedron radius=".28"
+          material="color: #8effdb; emissive: #40ad8d; metalness: .2">
+        </a-octahedron>
+        <a-light type="point" intensity=".35" distance="3" color="#62ffd1">
+        </a-light>`;
+      relic.setAttribute("animation__float",
+        "property: position; dir: alternate; dur: 1500; loop: true; to: 0 .2 0");
+      relic.setAttribute("animation__spin",
+        "property: rotation; to: 0 360 0; dur: 5000; loop: true; easing: linear");
+
+      // Click with the mouse, or walk close to collect.
+      relic.addEventListener("click", () => collect(relic));
+      scene.appendChild(relic);
+    }
+
+    function collect(relic) {
+      if (ended || relic.dataset.taken) return;
+      relic.dataset.taken = "yes";
+      relic.setAttribute("visible", "false");
+      collected++;
+      document.querySelector("#count").textContent = collected;
+      if (collected === 5) {
+        finish("You found every relic! The facility lights come back on.");
+      }
+    }
+
+    function finish(text) {
+      ended = true;
+      document.querySelector("#messageText").innerHTML =
+        `${text}<br><button onclick="location.reload()">Play again</button>`;
+      document.querySelector("#message").style.display = "flex";
+    }
+
+    function touchesFacility(p) {
+      if (p.y < .17) return true;
+      // Approximate solid surfaces for the trunks/partitions and crates.
+      const blocks = [
+        [-4, 1.5, -4, 2.7, 1.9, .55],
+        [4, 1.5, -8, 2.7, 1.9, .55],
+        [-2, 1.5, -13, .55, 1.9, 6.5],
+        [5, 1.5, -17, .55, 1.9, 5.5],
+        [2, .65, -3, 1.5, 1.5, 1.5],
+        [-6, .55, -11, 1.3, 1.3, 1.3]
+      ];
+      return blocks.some(([x,y,z,w,h,d]) =>
+        Math.abs(p.x-x) < w/2 && Math.abs(p.y-y) < h/2 &&
+        Math.abs(p.z-z) < d/2
+      );
+    }
+
+    function tick(time, dt) {
+      if (ended || !dt || dt > 100) return;
+      const step = Math.min(dt / 1000, .05);
+
+      // VR hand-push approximation: planted hands push the rig opposite
+      // their movement. Desktop movement comes from WASD-controls.
+      hands.forEach((hand, i) => {
+        if (hand.object3D.visible) {
+          hand.object3D.getWorldPosition(markers[i].object3D.position);
+        } else {
+          const side = i === 0 ? -.32 : .32;
+          const p = camera.object3D.localToWorld(
+            new THREE.Vector3(side, -.35, -.6)
+          );
+          markers[i].object3D.position.copy(p);
+        }
+
+        const p = markers[i].object3D.position.clone();
+        if (!initialized[i]) {
+          previousHands[i].copy(p);
+          initialized[i] = true;
+          return;
+        }
+        if (touchesFacility(p)) {
+          velocity.addScaledVector(p.clone().sub(previousHands[i]), -1.5);
+        }
+        previousHands[i].copy(p);
+      });
+
+      velocity.multiplyScalar(Math.pow(.985, step * 60));
+      rig.object3D.position.addScaledVector(velocity, step);
+      if (rig.object3D.position.y < 0) {
+        rig.object3D.position.y = 0;
+        velocity.y = Math.max(0, velocity.y);
+      }
+
+      const player = new THREE.Vector3();
+      const monster = new THREE.Vector3();
+      camera.object3D.getWorldPosition(player);
+      creature.object3D.getWorldPosition(monster);
+
+      // The creature follows at a slow pace and never shows injury or gore.
+      const direction = player.clone().sub(monster);
+      direction.y = 0;
+      const distance = direction.length();
+      if (distance > 1.8) {
+        direction.normalize();
+        creature.object3D.position.addScaledVector(direction, step * .65);
+        creature.object3D.rotation.y = Math.atan2(direction.x, direction.z);
+      }
+      if (distance < 1.35) {
+        finish("The shadow found you. Take a breath and try another route.");
+        return;
+      }
+
+      document.querySelectorAll(".relic:not([data-taken])").forEach(relic => {
+        const pos = new THREE.Vector3();
+        relic.object3D.getWorldPosition(pos);
+        if (player.distanceTo(pos) < .8) collect(relic);
+      });
+    }
+
+    scene.addEventListener("loaded", () => scene.addEventListener("tick", tick));
+  </script>
+</body>
+</html>
